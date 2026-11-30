@@ -5,8 +5,12 @@ variables:
   ANDROID_IMAGE: reactnativecommunity/react-native-android:v14.0
   RELEASE_IMAGE: registry.gitlab.com/gitlab-org/release-cli:latest
   YARN_CACHE_FOLDER: "$CI_PROJECT_DIR/.yarn-cache"
+  CACHE_LINE: "8-4"
+  NX_REJECT_UNKNOWN_LOCAL_CACHE: "0"
 
 workflow:
+  auto_cancel:
+    on_job_failure: all
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
@@ -15,12 +19,14 @@ workflow:
     - if: $CI_COMMIT_BRANCH =~ /^(main|dev|wip)$/
     - if: $CI_COMMIT_BRANCH =~ /^\d+\.\d+$/
 
+.yarn-cache: &yarn-cache
+  key:
+    files: [yarn.lock]
+  paths: [.yarn-cache]
+
 default:
   interruptible: true
-  cache:
-    key:
-      files: [yarn.lock]
-    paths: [.yarn-cache]
+  cache: [*yarn-cache]
 
 .on-tag:
   rules:
@@ -30,6 +36,10 @@ format:
   stage: check
   image: $NODE_IMAGE
   needs: []
+  cache:
+    - *yarn-cache
+    - key: nx-format-$CACHE_LINE
+      paths: [.nx/cache]
   script:
     - yarn install --frozen-lockfile
     - yarn format:check
@@ -74,25 +84,48 @@ check-version:
 build:
   stage: build
   image: $ANDROID_IMAGE
-  needs: [format]
+  needs: []
   tags: [heavy]
   timeout: 1h
+  rules:
+    - if: $CI_COMMIT_TAG
+      variables:
+        GRADLE_CACHE_POLICY: pull
+    - if: $CI_COMMIT_BRANCH
+    - changes:
+        - android/**/*
+        - "**/package.json"
+        - yarn.lock
+        - patches/**/*
+        - .gitlab-ci.yml
+    - when: manual
+      allow_failure: true
   variables:
     GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
     GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.console=plain"
+    GRADLE_CACHE_POLICY: pull-push
   cache:
-    - key:
-        files: [yarn.lock]
-      paths: [.yarn-cache]
-    - key: gradle-$CI_COMMIT_REF_SLUG
-      fallback_keys: [gradle-8-4]
+    - *yarn-cache
+    - key: gradle-$CACHE_LINE
       paths: [.gradle/wrapper, .gradle/caches]
+      policy: $GRADLE_CACHE_POLICY
+    - key: nx-build-$CACHE_LINE
+      paths: [.nx/cache]
+    - key: apk-$CI_COMMIT_SHA
+      paths: [apk-cache/]
   script:
-    - yarn install --frozen-lockfile
-    - yarn build
-    - chmod +x android/gradlew
-    - cd android && ./gradlew app:assemblePipelineRelease
-    - mv app/build/outputs/apk/pipeline/release/aom-*.apk "$CI_PROJECT_DIR/aom-$CI_COMMIT_REF_SLUG.apk"
+    - |
+      if [ -f apk-cache/aom.apk ]; then
+        echo "Reusing the APK already built for $CI_COMMIT_SHA"
+      else
+        yarn install --frozen-lockfile
+        yarn build
+        chmod +x android/gradlew
+        (cd android && ./gradlew app:assemblePipelineRelease)
+        mkdir -p apk-cache
+        mv android/app/build/outputs/apk/pipeline/release/aom-*.apk apk-cache/aom.apk
+      fi
+    - cp apk-cache/aom.apk "aom-$CI_COMMIT_REF_SLUG.apk"
   artifacts:
     name: aom-$CI_COMMIT_REF_SLUG
     paths: [aom-$CI_COMMIT_REF_SLUG.apk]
@@ -101,7 +134,11 @@ build:
 test:
   stage: test
   image: $NODE_IMAGE
-  needs: [format]
+  needs: []
+  cache:
+    - *yarn-cache
+    - key: nx-test-$CACHE_LINE
+      paths: [.nx/cache]
   script:
     - yarn install --frozen-lockfile
     - yarn build

@@ -21,9 +21,27 @@
       }
     }
   },
+  "namedInputs": {
+    "sharedGlobals": [
+      "{workspaceRoot}/yarn.lock",
+      "{workspaceRoot}/patches/**/*",
+      "{workspaceRoot}/tsconfig.json",
+      "{workspaceRoot}/tsconfig.build.json",
+      "{workspaceRoot}/.prettierrc.js"
+    ],
+    "default": ["{projectRoot}/**/*", "sharedGlobals"]
+  },
   "targetDefaults": {
     "build": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^default"],
+      "outputs": ["{projectRoot}/lib"]
+    },
+    "lint": {
+      "inputs": ["default", "^default"]
+    },
+    "format:check": {
+      "inputs": ["default", "^default"]
     },
     "dev": {
       "dependsOn": ["dev"]
