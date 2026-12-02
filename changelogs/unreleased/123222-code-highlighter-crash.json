@@ -1,0 +1,5 @@
+{
+  "title": "Code highlighter: do not crash when showing code, such as the offline request details",
+  "type": "fix",
+  "packages": ["core"]
+}
