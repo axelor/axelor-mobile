@@ -23,7 +23,9 @@ import {
   jsonPrettier,
 } from './code-highlighter.helper';
 import SyntaxHighlighter from 'react-native-syntax-highlighter';
-import {View} from 'react-native';
+import {Platform, ScrollView, View} from 'react-native';
+
+const MONOSPACE_FONT = Platform.OS === 'ios' ? 'Menlo-Regular' : 'monospace';
 
 interface CodeHighlighterProps {
   code: string | JSON;
@@ -40,7 +42,14 @@ const CodeHighlighter = ({
 }: CodeHighlighterProps) => {
   return (
     <View style={style}>
-      <SyntaxHighlighter language={language} style={theme} highlighter="hljs">
+      <SyntaxHighlighter
+        language={language}
+        style={theme}
+        highlighter="hljs"
+        fontFamily={MONOSPACE_FONT}
+        fontSize={12}
+        PreTag={ScrollView}
+        CodeTag={ScrollView}>
         {language === CodeHighlighterLanguage.JSON ? jsonPrettier(code) : code}
       </SyntaxHighlighter>
     </View>
