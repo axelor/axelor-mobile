@@ -24,12 +24,7 @@ import {
   translationMiddleware,
   maintenanceMiddleware,
 } from '../apiProviders';
-
-const SESSION_REGEX = /JSESSIONID=([^;]*);/g;
-
-const getJsessionId = (cookie: string) => {
-  return cookie?.match(SESSION_REGEX)?.[0];
-};
+import {getSessionCookie} from './session-cookie';
 
 export function ejectAxios({
   requestInterceptorId,
@@ -44,7 +39,7 @@ export function ejectAxios({
 
 export function initAxiosWithHeaders(res: any, url: string) {
   const token = res.headers['x-csrf-token'];
-  const jsessionId = getJsessionId(res.headers['set-cookie']?.[0]);
+  const jsessionId = getSessionCookie(res.headers['set-cookie']);
 
   if (token == null) {
     throw new Error('X-CSRF-Token is not exposed in remote header');
