@@ -65,7 +65,7 @@ class SelectionProvider {
 
     Object.entries(fields).forEach(([name, {content, useWebContent}]) => {
       const selectConfig: any = useWebContent
-        ? metaFields.find(_i => _i.name === name).selectionList
+        ? (metaFields.find(_i => _i.name === name)?.selectionList ?? content)
         : content;
 
       modelSelections[name] = {

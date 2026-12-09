@@ -32,6 +32,6 @@ export async function fetchMetaConfig({
       url: `ws/meta/fields/${modelName}`,
     })
     .then(res => res?.data?.data)
-    .then(res => res?.fields)
+    .then(res => res?.fields ?? [])
     .catch(() => []);
 }

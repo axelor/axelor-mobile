@@ -100,7 +100,7 @@ const createAgendaItem = (
     return [
       {
         id: event.id.toString(),
-        date: _endDate,
+        date: _startDate,
         startHour: formatTime(event.startDate, I18n.t('Base_TimeFormat')),
         endHour: formatTime(event.endDate, I18n.t('Base_TimeFormat')),
         isFullDayEvent: coversFullDay(event.startDate, event.endDate),
