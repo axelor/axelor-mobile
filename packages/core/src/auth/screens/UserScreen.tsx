@@ -18,7 +18,7 @@
 
 import React, {useCallback, useEffect} from 'react';
 import {StyleSheet} from 'react-native';
-import {Screen, ScrollView, useConfig} from '@axelor/aos-mobile-ui';
+import {Screen, ScrollView} from '@axelor/aos-mobile-ui';
 import {
   PopupApplicationInformation,
   useDefaultValuesOfUser,
@@ -34,12 +34,9 @@ const UserScreen = () => {
   const dispatch = useDispatch();
 
   const {userId} = useSelector(state => state.auth);
-  const {base: baseConfig} = useSelector(state => state.appConfig);
   const {loadingUser, isUser} = useSelector(state => state.user);
 
   const {contentItems} = useUserScreen();
-
-  const {setNbDecimalDigitForQty, setNbDecimalDigitForUnitPrice} = useConfig();
 
   useDefaultValuesOfUser();
 
@@ -51,15 +48,6 @@ const UserScreen = () => {
     fetchUser();
     dispatch(fetchLocalizations());
   }, [dispatch, fetchUser]);
-
-  useEffect(() => {
-    if (baseConfig?.nbDecimalDigitForQty != null) {
-      setNbDecimalDigitForQty(baseConfig?.nbDecimalDigitForQty);
-    }
-    if (baseConfig?.nbDecimalDigitForUnitPrice != null) {
-      setNbDecimalDigitForUnitPrice(baseConfig?.nbDecimalDigitForUnitPrice);
-    }
-  }, [baseConfig, setNbDecimalDigitForQty, setNbDecimalDigitForUnitPrice]);
 
   return (
     <Screen>

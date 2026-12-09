@@ -21,7 +21,7 @@ import {Dimensions, Platform} from 'react-native';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {createStackNavigator, TransitionPresets} from '@react-navigation/stack';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {useThemeColor} from '@axelor/aos-mobile-ui';
+import {useConfig, useThemeColor} from '@axelor/aos-mobile-ui';
 import {useTranslator} from '../i18n';
 import {useDispatch, useSelector} from '../redux/hooks';
 import BaseScreen from '../screens';
@@ -147,10 +147,16 @@ const Navigator = ({
   const dispatch = useDispatch();
   const fetchAllPermission = usePermissionsFetcher();
   const {modules} = useModulesInitialisation();
+  const {setNbDecimalDigitForQty, setNbDecimalDigitForUnitPrice} = useConfig();
 
   const storeState = useSelector(state => state.appConfig);
-  const {loadingConfig, mobileSettings, mobileConfigured, numberConfig} =
-    useSelector(state => state.appConfig);
+  const {
+    base: baseConfig,
+    loadingConfig,
+    mobileSettings,
+    mobileConfigured,
+    numberConfig,
+  } = useSelector(state => state.appConfig);
   const {metaModules} = useSelector(state => state.metaModule);
 
   const enabledModule = useMemo(
@@ -195,6 +201,15 @@ const Navigator = ({
       }
     }
   }, [dispatch, loadingConfig, mobileConfigured, numberConfig, requiredConfig]);
+
+  useEffect(() => {
+    if (baseConfig?.nbDecimalDigitForQty != null) {
+      setNbDecimalDigitForQty(baseConfig?.nbDecimalDigitForQty);
+    }
+    if (baseConfig?.nbDecimalDigitForUnitPrice != null) {
+      setNbDecimalDigitForUnitPrice(baseConfig?.nbDecimalDigitForUnitPrice);
+    }
+  }, [baseConfig, setNbDecimalDigitForQty, setNbDecimalDigitForUnitPrice]);
 
   useEffect(() => {
     dispatch(fetchMetaModules());
