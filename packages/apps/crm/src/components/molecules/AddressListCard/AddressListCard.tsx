@@ -64,12 +64,21 @@ const AddressListCard = ({
   const I18n = useTranslator();
   const Colors = useThemeColor();
   /* The update writes the partner address and the partner main address. */
-  const {readonly: addressReadonly} = usePermitted({
+  const {readonly: addressReadonly, canDelete: canUnlink} = usePermitted({
     modelName: 'com.axelor.apps.base.db.PartnerAddress',
   });
   const {readonly: partnerReadonly} = usePermitted({
     modelName: 'com.axelor.apps.base.db.Partner',
   });
+  /* Saving an edit finds or creates the address (Address create needed). */
+  const {canCreate: canCreateAddress} = usePermitted({
+    modelName: 'com.axelor.apps.base.db.Address',
+  });
+
+  /* Editing finds or creates the address; unlinking only deletes the
+     partner address line. The pencil opens the popup for either. */
+  const canEdit = !addressReadonly && canCreateAddress;
+  const showPencil = !partnerReadonly && (canEdit || canUnlink);
 
   const [isVisible, setIsVisible] = useState(false);
 
@@ -149,7 +158,7 @@ const AddressListCard = ({
               backgroundColor={Colors.screenBackgroundColor}
               onPress={() => clipboardProvider.copyToClipboard(address)}
             />
-            {!addressReadonly && !partnerReadonly && (
+            {showPencil && (
               <IconTile
                 icon="pencil-fill"
                 size={30}
@@ -172,6 +181,7 @@ const AddressListCard = ({
         title={I18n.t('Crm_Address')}
         contact={partnerAddress}
         contactInfoType={ContactInfoType.type.Address}
+        isReadonly={!canEdit}
         isVisible={isVisible}
         setIsVisible={setIsVisible}
         onDelete={deletePartnerAddress}

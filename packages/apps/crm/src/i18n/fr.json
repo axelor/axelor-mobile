@@ -165,5 +165,7 @@
   "Crm_SliceAction_FetchPartnerAddresses": "récupération des adresses du tiers",
   "Crm_SliceAction_CreateClient": "création d'un client",
   "Crm_SliceAction_CreateContact": "création d'un contact",
-  "Crm_SliceAction_CreateProspect": "création d'un prospect"
+  "Crm_SliceAction_CreateProspect": "création d'un prospect",
+  "Crm_ExistingAddress": "Adresse existante",
+  "Crm_AddressAlreadyLinked": "Cette adresse est déjà liée au tiers."
 }
