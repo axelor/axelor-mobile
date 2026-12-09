@@ -145,7 +145,7 @@ export async function getNumberExpenseLineByDate({userId, date}) {
     model: 'com.axelor.apps.hr.db.ExpenseLine',
     criteria: createNumberExpenseLineByDateCriteria(userId, date),
     fieldKey: 'hr_expenseLines',
-    numberElementsByPage: null,
+    numberElementsByPage: 1,
     page: 0,
     provider: 'model',
   });
