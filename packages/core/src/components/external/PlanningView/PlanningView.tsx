@@ -47,6 +47,7 @@ interface PlanningProps {
   returnToDayButton?: boolean;
   manageAssignment?: boolean;
   computeAssignmentLocally?: boolean;
+  onDateChange?: (date: string) => void;
 }
 
 const PlanningView = ({
@@ -61,6 +62,7 @@ const PlanningView = ({
   returnToDayButton = true,
   manageAssignment = false,
   computeAssignmentLocally = true,
+  onDateChange,
 }: PlanningProps) => {
   const I18n = useTranslator();
   const isFocused = useIsFocused();
@@ -102,6 +104,14 @@ const PlanningView = ({
     if (isFocused) loadItemsWithAPI();
   }, [isFocused, loadItemsWithAPI]);
 
+  const handleDateChange = useCallback(
+    (date: string) => {
+      setSelectedDate(date);
+      onDateChange?.(date);
+    },
+    [onDateChange],
+  );
+
   const handleVisibleMonthChange = useCallback(
     (monthKey: string) => setFetchMonthKey(monthKey),
     [],
@@ -129,7 +139,7 @@ const PlanningView = ({
       filters={filters}
       itemsByDate={itemsByDate}
       selectedDate={selectedDate}
-      onDateChange={setSelectedDate}
+      onDateChange={handleDateChange}
       onVisibleMonthChange={handleVisibleMonthChange}
       renderItem={renderAgendaItem}
       getItemHours={getItemHours}
