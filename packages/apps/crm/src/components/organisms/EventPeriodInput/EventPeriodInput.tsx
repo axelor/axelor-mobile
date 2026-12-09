@@ -23,11 +23,13 @@ import {PeriodInput} from '@axelor/aos-mobile-core';
 interface EventPeriodInputProps {
   defaultValue?: any;
   onChange?: (value: any) => void;
+  readonly?: boolean;
 }
 
 const EventPeriodInputAux = ({
   defaultValue = null,
   onChange,
+  readonly = false,
 }: EventPeriodInputProps) => {
   const handleValueChange = (field: string, value: any) => {
     if (value !== defaultValue[field]) {
@@ -47,12 +49,14 @@ const EventPeriodInputAux = ({
         nullable: false,
         date: defaultValue.startDateTime,
         onDateChange: date => handleValueChange('startDateTime', date),
+        readonly,
       }}
       endDateConfig={{
         dateInputMode: 'datetime',
         nullable: false,
         date: defaultValue.endDateTime,
         onDateChange: date => handleValueChange('endDateTime', date),
+        readonly,
       }}
       onPeriodErrorChange={isError => handleValueChange('isError', isError)}
       usePopup
@@ -69,9 +73,14 @@ const styles = StyleSheet.create({
 const EventPeriodInput = ({
   defaultValue = null,
   onChange,
+  readonly = false,
 }: EventPeriodInputProps) => {
   return (
-    <EventPeriodInputAux defaultValue={defaultValue} onChange={onChange} />
+    <EventPeriodInputAux
+      defaultValue={defaultValue}
+      onChange={onChange}
+      readonly={readonly}
+    />
   );
 };
 

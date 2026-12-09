@@ -25,11 +25,13 @@ import {LeaveStartEndOn} from '../../atoms';
 interface LeavePeriodInputProps {
   defaultValue?: any;
   onChange?: (value: any) => void;
+  readonly?: boolean;
 }
 
 const LeavePeriodInputAux = ({
   defaultValue = null,
   onChange,
+  readonly = false,
 }: LeavePeriodInputProps) => {
   const I18n = useTranslator();
 
@@ -75,11 +77,13 @@ const LeavePeriodInputAux = ({
           nullable: false,
           date: defaultValue?.fromDateT,
           onDateChange: date => handleValueChange('fromDateT', date),
+          readonly,
         }}
         endDateConfig={{
           nullable: false,
           date: defaultValue?.toDateT,
           onDateChange: date => handleValueChange('toDateT', date),
+          readonly,
         }}
         onPeriodErrorChange={isError =>
           handleValueChange('isDateError', isError)
@@ -98,6 +102,7 @@ const LeavePeriodInputAux = ({
           handleLeaveStartEndChange('startOnSelect', startOn)
         }
         onEndOnChange={endOn => handleLeaveStartEndChange('endOnSelect', endOn)}
+        readonly={readonly}
       />
     </View>
   );
