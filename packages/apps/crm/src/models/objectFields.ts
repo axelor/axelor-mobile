@@ -46,6 +46,9 @@ const getPartnerModel = (additionalContent: any) =>
   });
 
 export const crm_modelAPI: ObjectFields = {
+  crm_address: schemaContructor.object({
+    fullName: schemaContructor.string(),
+  }),
   crm_partnerAddress: schemaContructor.object({
     address: addressModel,
     isDefaultAddr: schemaContructor.boolean(),
