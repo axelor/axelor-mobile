@@ -35,10 +35,10 @@ export class Storage {
   }
 
   setItem(key: string, value: any) {
-    if (value instanceof Object || value instanceof Array) {
-      this.storage.set(key, JSON.stringify(value));
-    } else {
+    if (typeof value === 'string') {
       this.storage.set(key, value);
+    } else {
+      this.storage.set(key, JSON.stringify(value));
     }
   }
 
