@@ -25,12 +25,14 @@ interface InterventionNoteTypePickerProps {
   defaultValue?: string;
   onChange: (noteType: any) => void;
   isScrollViewContainer?: boolean;
+  readonly?: boolean;
 }
 
 const InterventionNoteTypePicker = ({
   defaultValue = null,
   onChange = () => {},
   isScrollViewContainer = false,
+  readonly = false,
 }: InterventionNoteTypePickerProps) => {
   const I18n = useTranslator();
   const dispatch = useDispatch();
@@ -53,6 +55,7 @@ const InterventionNoteTypePicker = ({
       onValueChange={onChange}
       isValueItem
       isScrollViewContainer={isScrollViewContainer}
+      readonly={readonly}
     />
   );
 };

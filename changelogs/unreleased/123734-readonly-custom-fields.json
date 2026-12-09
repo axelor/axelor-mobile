@@ -1,0 +1,5 @@
+{
+  "title": "Forms: the intervention note type, intervention question checkbox, purchase supplier, CRM event dates and leave dates fields are locked when the form is read-only",
+  "type": "fix",
+  "packages": ["intervention", "purchase", "crm", "hr"]
+}
