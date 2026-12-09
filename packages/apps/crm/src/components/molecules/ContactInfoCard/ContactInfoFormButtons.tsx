@@ -22,8 +22,24 @@ import {Button, useThemeColor} from '@axelor/aos-mobile-ui';
 
 interface ContactInfoProps {
   displayDeleteButton: boolean;
+  /* False when the user can only unlink: nothing to save. */
+  displayConfirmButton?: boolean;
   onDeleteButtonPress: () => void;
-  onConfirmButtonPress: (data: Object) => void;
+  /* True while the form holds nothing to save, e.g. no address picked or typed. */
+  isConfirmDisabled?: (data: ContactInfoFormData) => boolean;
+  onConfirmButtonPress: (data: ContactInfoFormData) => void;
+}
+
+interface ContactInfoFormData {
+  streetName?: string;
+  city?: unknown;
+  country?: unknown;
+  zip?: string;
+  mobilePhone?: string;
+  fixedPhone?: string;
+  email?: string;
+  webSite?: string;
+  existingAddress?: {id?: number};
 }
 
 interface ContactInfoFormButtonsProps {
@@ -37,6 +53,18 @@ const ContactInfoFormButtonsAux = ({
 }: ContactInfoFormButtonsProps) => {
   const Colors = useThemeColor();
 
+  const data: ContactInfoFormData = {
+    streetName: objectState.streetName,
+    city: objectState.city,
+    country: objectState.country,
+    zip: objectState.zip,
+    mobilePhone: objectState.mobilePhone,
+    fixedPhone: objectState.fixedPhone,
+    email: objectState.email,
+    webSite: objectState.webSite,
+    existingAddress: objectState.existingAddress,
+  };
+
   return (
     <View style={styles.container}>
       {defaultValue.displayDeleteButton && (
@@ -48,23 +76,15 @@ const ContactInfoFormButtonsAux = ({
           onPress={defaultValue.onDeleteButtonPress}
         />
       )}
-      <Button
-        iconName="check-lg"
-        width={50}
-        color={Colors.successColor}
-        onPress={() =>
-          defaultValue.onConfirmButtonPress({
-            streetName: objectState.streetName,
-            city: objectState.city,
-            country: objectState.country,
-            zip: objectState.zip,
-            mobilePhone: objectState.mobilePhone,
-            fixedPhone: objectState.fixedPhone,
-            email: objectState.email,
-            webSite: objectState.webSite,
-          })
-        }
-      />
+      {defaultValue.displayConfirmButton !== false && (
+        <Button
+          iconName="check-lg"
+          width={50}
+          color={Colors.successColor}
+          disabled={defaultValue.isConfirmDisabled?.(data) ?? false}
+          onPress={() => defaultValue.onConfirmButtonPress(data)}
+        />
+      )}
     </View>
   );
 };

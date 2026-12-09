@@ -16,7 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import React, {useEffect, useMemo} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {StyleSheet, View} from 'react-native';
 import {Alert} from '@axelor/aos-mobile-ui';
 import {
@@ -25,6 +25,7 @@ import {
   usePermitted,
   useTranslator,
 } from '@axelor/aos-mobile-core';
+import AddressSearchBar from './AddressSearchBar';
 import ContactInfoFormButtons from './ContactInfoFormButtons';
 import ContactInfoType from './contactInfoHelper';
 
@@ -38,6 +39,16 @@ interface ContactInfoAlertProps {
   contact?: any;
   contactInfoType: number;
   isLead?: boolean;
+  /* Adds a new partner address: own form, so the edit popups keep theirs. */
+  isAddition?: boolean;
+  /* The user can only unlink the address: fields locked, no save. */
+  isReadonly?: boolean;
+  /* Address only: offer existing addresses (Address read). */
+  canPickAddress?: boolean;
+  /* Address only: allow typing a new address (Address create). */
+  canTypeAddress?: boolean;
+  /* Addresses already linked to the partner, not offered again. */
+  excludedAddressIds?: number[];
   isVisible: boolean;
   setIsVisible: (isVisible: boolean) => void;
   onDelete?: (args: {id: number; version: number}) => Promise<any>;
@@ -45,11 +56,26 @@ interface ContactInfoAlertProps {
   refreshContactInfos: () => void;
 }
 
+const clearWhenPicked =
+  (fieldName: string) =>
+  ({newValue, objectState}: any) =>
+    newValue != null ? null : objectState?.[fieldName];
+
+const isEmptyTypedAddress = (data: any) =>
+  [data?.streetName, data?.city, data?.zip, data?.country].every(
+    _value => _value == null || `${_value}`.trim() === '',
+  );
+
 const ContactInfoAlert = ({
   title,
   contact,
   contactInfoType,
   isLead = false,
+  isAddition = false,
+  isReadonly = false,
+  canPickAddress = false,
+  canTypeAddress = true,
+  excludedAddressIds,
   isVisible,
   setIsVisible,
   onDelete,
@@ -61,17 +87,30 @@ const ContactInfoAlert = ({
     modelName: 'com.axelor.apps.base.db.PartnerAddress',
   });
 
-  const styles = useMemo(() => {
+  /* A picked address wins over the typed one: the typed fields are cleared
+     and hidden while an address is picked. */
+  const [isPicked, setIsPicked] = useState(false);
+
+  useEffect(() => {
+    if (!isVisible) {
+      setIsPicked(false);
+    }
+  }, [isVisible]);
+
+  const containerStyle = useMemo(() => {
     let formContainerHeight = 0;
     if (contactInfoType === ContactInfoType.type.Address) {
-      formContainerHeight = FORM_INPUT_TITLE_HEIGHT * 3;
+      const showTypedFields = canTypeAddress && !isPicked;
+      formContainerHeight =
+        FORM_INPUT_TITLE_HEIGHT *
+        ((canPickAddress ? 1 : 0) + (showTypedFields ? 3 : 0));
     } else {
       formContainerHeight = FORM_INPUT_HEIGHT;
     }
     formContainerHeight += FORM_BUTTONS_HEIGHT;
 
-    return getStyles(formContainerHeight);
-  }, [contactInfoType]);
+    return [styles.container, {height: formContainerHeight}];
+  }, [canPickAddress, canTypeAddress, contactInfoType, isPicked]);
 
   const contactInfo = useMemo(
     () => ContactInfoType.getContactInfo(contactInfoType, contact),
@@ -88,6 +127,7 @@ const ContactInfoAlert = ({
       email: contact?.emailAddress?.address,
       formButtons: {
         displayDeleteButton: canDelete && !!onDelete,
+        displayConfirmButton: !isReadonly,
         onDeleteButtonPress: () => {
           setIsVisible(false);
           onDelete?.({
@@ -95,6 +135,11 @@ const ContactInfoAlert = ({
             version: contactInfo.version,
           }).then(refreshContactInfos);
         },
+        isConfirmDisabled: data =>
+          contactInfoType === ContactInfoType.type.Address &&
+          canPickAddress &&
+          data?.existingAddress?.id == null &&
+          (!canTypeAddress || isEmptyTypedAddress(data)),
         onConfirmButtonPress: data => {
           setIsVisible(false);
           onUpdate({
@@ -107,9 +152,13 @@ const ContactInfoAlert = ({
     }),
     [
       canDelete,
+      isReadonly,
+      canPickAddress,
+      canTypeAddress,
       contact,
       contactInfo.id,
       contactInfo.version,
+      contactInfoType,
       onDelete,
       onUpdate,
       refreshContactInfos,
@@ -118,11 +167,19 @@ const ContactInfoAlert = ({
   );
 
   const formKey = useMemo(
-    () => `${FORM_KEY}_${contactInfoType}`,
-    [contactInfoType],
+    () =>
+      `${FORM_KEY}_${contactInfoType}${isAddition ? '_addition' : ''}${
+        isReadonly ? '_readonly' : ''
+      }`,
+    [contactInfoType, isAddition, isReadonly],
   );
 
   useEffect(() => {
+    const hideTypedField = ({objectState}: any) =>
+      contactInfoType !== ContactInfoType.type.Address ||
+      !canTypeAddress ||
+      objectState?.existingAddress != null;
+
     formConfigsProvider.registerForm(
       formKey,
       {
@@ -143,22 +200,39 @@ const ContactInfoAlert = ({
           },
         },
         fields: {
+          existingAddress: {
+            titleKey: 'Crm_ExistingAddress',
+            type: 'object',
+            widget: 'custom',
+            customComponent: AddressSearchBar,
+            options: {excludedAddressIds, onPickChange: setIsPicked},
+            requiredIf: () => !canTypeAddress,
+            hideIf: () =>
+              contactInfoType !== ContactInfoType.type.Address ||
+              !canPickAddress,
+          },
           streetName: {
             titleKey: 'Crm_StreetName',
             type: 'string',
-            hideIf: () => contactInfoType !== ContactInfoType.type.Address,
+            hideIf: hideTypedField,
+            readonly: isReadonly,
+            dependsOn: {existingAddress: clearWhenPicked('streetName')},
           },
           city: {
             titleKey: 'Crm_City',
             type: 'string',
-            hideIf: () => contactInfoType !== ContactInfoType.type.Address,
+            hideIf: hideTypedField,
+            readonly: isReadonly,
+            dependsOn: {existingAddress: clearWhenPicked('city')},
             parentPanel: 'headerLeft',
             options: {style: styles.headerLeft},
           },
           country: {
             titleKey: 'Crm_Country',
             type: 'string',
-            hideIf: () => contactInfoType !== ContactInfoType.type.Address,
+            hideIf: hideTypedField,
+            readonly: isReadonly,
+            dependsOn: {existingAddress: clearWhenPicked('country')},
             parentPanel: 'headerRight',
             options: {
               style: styles.headerRight,
@@ -167,7 +241,9 @@ const ContactInfoAlert = ({
           zip: {
             titleKey: 'Crm_Zip',
             type: 'string',
-            hideIf: () => contactInfoType !== ContactInfoType.type.Address,
+            hideIf: hideTypedField,
+            readonly: isReadonly,
+            dependsOn: {existingAddress: clearWhenPicked('zip')},
             parentPanel: 'headerLeft',
             options: {style: styles.headerLeft},
           },
@@ -199,7 +275,15 @@ const ContactInfoAlert = ({
       },
       {replaceOld: true},
     );
-  }, [formKey, contactInfoType, isLead, styles.headerLeft, styles.headerRight]);
+  }, [
+    formKey,
+    contactInfoType,
+    isLead,
+    isReadonly,
+    canPickAddress,
+    canTypeAddress,
+    excludedAddressIds,
+  ]);
 
   return (
     <Alert
@@ -213,10 +297,13 @@ const ContactInfoAlert = ({
         onPress: () => setIsVisible(false),
       }}
       translator={I18n.t}>
-      <View style={styles.container}>
+      <View style={containerStyle}>
         <FormView
           styleScreen={styles.formView}
           defaultValue={defaultValue}
+          /* Edits the partner's contact infos: no Partner creation, so no
+             Partner create right is needed. */
+          isCustom={true}
           actions={[]}
           floatingTools={false}
           formKey={formKey}
@@ -225,28 +312,26 @@ const ContactInfoAlert = ({
     </Alert>
   );
 };
-const getStyles = (formContainerHeight: number) =>
-  StyleSheet.create({
-    headerLeft: {
-      width: '100%',
-      marginLeft: -5,
-    },
-    headerRight: {
-      width: '100%',
-      height: 2 * FORM_INPUT_TITLE_HEIGHT,
-      marginLeft: 5,
-    },
-    alert: {
-      maxHeight: null,
-    },
-    container: {
-      height: formContainerHeight,
-      marginTop: 15,
-    },
-    formView: {
-      marginHorizontal: -15,
-      backgroundColor: null,
-    },
-  });
+const styles = StyleSheet.create({
+  headerLeft: {
+    width: '100%',
+    marginLeft: -5,
+  },
+  headerRight: {
+    width: '100%',
+    height: 2 * FORM_INPUT_TITLE_HEIGHT,
+    marginLeft: 5,
+  },
+  alert: {
+    maxHeight: null,
+  },
+  container: {
+    marginTop: 15,
+  },
+  formView: {
+    marginHorizontal: -15,
+    backgroundColor: null,
+  },
+});
 
 export default ContactInfoAlert;

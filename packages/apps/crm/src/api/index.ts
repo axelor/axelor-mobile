@@ -35,6 +35,8 @@ export {
 } from './contact-api';
 export {
   addPartnerAddress as addPartnerAddressApi,
+  linkPartnerAddress as linkPartnerAddressApi,
+  searchAddress as searchAddressApi,
   deletePartnerAddress as deletePartnerAddressApi,
   getAddress as getAddressApi,
   linkEmail as linkEmailApi,

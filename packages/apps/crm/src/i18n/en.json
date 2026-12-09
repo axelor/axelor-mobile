@@ -165,5 +165,7 @@
   "Crm_SliceAction_FetchPartnerAddresses": "fetch partner addresses",
   "Crm_SliceAction_CreateClient": "create client",
   "Crm_SliceAction_CreateContact": "create contact",
-  "Crm_SliceAction_CreateProspect": "create prospect"
+  "Crm_SliceAction_CreateProspect": "create prospect",
+  "Crm_ExistingAddress": "Existing address",
+  "Crm_AddressAlreadyLinked": "This address is already linked to the partner."
 }
