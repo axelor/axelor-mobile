@@ -97,7 +97,10 @@ const DocumentList = ({
           iconName: 'plus-lg',
           title: I18n.t('Dms_NewDocument'),
           iconColor: Colors.primaryColor.background,
-          hideIf: !canCreate,
+          hideIf:
+            !canCreate ||
+            (!mobileSettings?.isFolderCreationAllowed &&
+              !mobileSettings?.isFileCreationAllowed),
           onPress: () =>
             navigation.navigate('DocumentFormScreen', {
               parent: parentList.at(-1),
@@ -106,7 +109,7 @@ const DocumentList = ({
         },
       ],
     });
-  }, [Colors, I18n, canCreate, navigation, parentList]);
+  }, [Colors, I18n, canCreate, mobileSettings, navigation, parentList]);
 
   return (
     <Screen removeSpaceOnTop={true}>
