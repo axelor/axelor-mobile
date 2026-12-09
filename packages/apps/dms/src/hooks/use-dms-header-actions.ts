@@ -51,8 +51,8 @@ const useAttachedFilesGenericAction = () => {
           options,
           canCreateObject:
             canCreate &&
-            mobileSettings?.isFolderCreationAllowed &&
-            mobileSettings?.isFileCreationAllowed,
+            (mobileSettings?.isFolderCreationAllowed ||
+              mobileSettings?.isFileCreationAllowed),
           navigation,
           appConfig: config,
           translator: I18n.t,

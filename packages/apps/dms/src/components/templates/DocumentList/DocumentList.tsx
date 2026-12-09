@@ -51,6 +51,7 @@ const DocumentList = ({
   const navigation = useNavigation();
   const {getBranchActions} = useDocumentActions();
   const {canCreate} = usePermitted({modelName: 'com.axelor.dms.db.DMSFile'});
+  const {mobileSettings} = useSelector(state => state.appConfig);
 
   const [author, setAuthor] = useState<any>(null);
   const [selectedExtensions, setSelectedExtensions] = useState<any[]>([]);
@@ -86,7 +87,10 @@ const DocumentList = ({
           iconName: 'plus-lg',
           title: I18n.t('Dms_NewDocument'),
           iconColor: Colors.primaryColor.background,
-          hideIf: !canCreate,
+          hideIf:
+            !canCreate ||
+            (!mobileSettings?.isFolderCreationAllowed &&
+              !mobileSettings?.isFileCreationAllowed),
           onPress: () =>
             navigation.navigate('DocumentFormScreen', {
               parent: parentList.at(-1),
@@ -95,7 +99,7 @@ const DocumentList = ({
         },
       ],
     });
-  }, [Colors, I18n, canCreate, navigation, parentList]);
+  }, [Colors, I18n, canCreate, mobileSettings, navigation, parentList]);
 
   return (
     <Screen removeSpaceOnTop={true}>
