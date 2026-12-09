@@ -11,6 +11,9 @@ module.exports = {
       'react-native$': 'react-native-web',
       '@storybook/react-native': '@storybook/react',
       'react-native-linear-gradient': 'react-native-web-linear-gradient',
+      '@storybook/react-dom-shim': '@storybook/react-dom-shim/dist/react-18',
+      '@react-native/assets-registry/registry':
+        'react-native-web/dist/modules/AssetRegistry',
     };
 
     config.module.rules.push({
