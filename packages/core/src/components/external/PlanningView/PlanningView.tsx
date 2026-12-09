@@ -55,7 +55,22 @@ interface PlanningProps {
   returnToDayButton?: boolean;
   manageAssignment?: boolean;
   computeAssignmentLocally?: boolean;
+  onDateChange?: (date: string) => void;
 }
+
+/* The selected day is a calendar day (YYYY-MM-DD) after a day press, and an ISO
+ * date in UTC after the today and week buttons: both become the local day. */
+const toLocalDay = (value: string): string => {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return value;
+  }
+
+  const dayDate = new Date(value);
+  const month = `${dayDate.getMonth() + 1}`.padStart(2, '0');
+  const day = `${dayDate.getDate()}`.padStart(2, '0');
+
+  return `${dayDate.getFullYear()}-${month}-${day}`;
+};
 
 const PlanningView = ({
   numberMonthsAroundToday = 12,
@@ -68,6 +83,7 @@ const PlanningView = ({
   returnToDayButton = true,
   manageAssignment = false,
   computeAssignmentLocally = true,
+  onDateChange,
 }: PlanningProps) => {
   const Colors = useThemeColor();
   const I18n = useTranslator();
@@ -173,6 +189,10 @@ const PlanningView = ({
   const handleMonthChange = useCallback((months: DateData[]) => {
     setFetchDate(new Date(months?.[0]?.dateString));
   }, []);
+
+  useEffect(() => {
+    onDateChange?.(toLocalDay(currentDate));
+  }, [currentDate, onDateChange]);
 
   const todayBtnOnPress = useCallback(() => {
     setFetchDate(new Date());
