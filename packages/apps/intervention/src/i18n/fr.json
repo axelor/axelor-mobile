@@ -30,7 +30,7 @@
   "Intervention_Type": "Type",
   "Intervention_Description": "Description",
   "Intervention_OnCallManagement": "Gestion des astreintes",
-  "Intervention_TimerFormat": "ddj HHhmm",
+  "Intervention_TimerFormat": "HH:mm:ss",
   "Intervention_Code": "Code",
   "Intervention_Designation": "Désignation",
   "Intervention_EquipmentFamily": "Famille d'équipement",

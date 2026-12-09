@@ -16,7 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import {formatRequestBody} from '../../src/utils/formatters';
+import {formatDuration, formatRequestBody} from '../../src/utils/formatters';
 
 describe('formatRequestBody', () => {
   it('keeps the plain values of a linked record', () => {
@@ -133,5 +133,55 @@ describe('formatRequestBody', () => {
       'data.name': 'name',
       'data.inService': 'inService',
     });
+  });
+});
+
+describe('formatDuration', () => {
+  const HOUR = 60 * 60 * 1000;
+  const duration = (hours, minutes = 0, seconds = 0) =>
+    hours * HOUR + minutes * 60 * 1000 + seconds * 1000;
+
+  it('pads the values with zeros', () => {
+    expect(formatDuration(duration(0, 5, 3), 'HH:mm:ss')).toBe('00:05:03');
+  });
+
+  it('does not go back to 0 after an hour', () => {
+    expect(formatDuration(duration(1, 5), 'HH:mm:ss')).toBe('01:05:00');
+    expect(formatDuration(duration(1, 5), 'mm:ss')).toBe('65:00');
+  });
+
+  it('shows the total hours after a day and a month', () => {
+    expect(formatDuration(duration(430, 10, 48), 'HH:mm:ss')).toBe('430:10:48');
+    expect(formatDuration(duration(1000, 0, 1), 'HH:mm:ss')).toBe('1000:00:01');
+    expect(formatDuration(duration(175, 50, 49), 'HHhmm')).toBe('175h50');
+  });
+
+  it('gives the rest to the smaller units when days are in the format', () => {
+    expect(formatDuration(duration(430, 10, 48), 'dd HH:mm:ss')).toBe(
+      '17 22:10:48',
+    );
+    expect(formatDuration(duration(1000, 30), 'ddd HHhmm')).toBe('41d 16h30');
+  });
+
+  it('keeps the text around the tokens', () => {
+    expect(formatDuration(duration(2, 3), 'HHhmm')).toBe('02h03');
+    expect(formatDuration(duration(26, 5), 'ddj HHhmm')).toBe('01j 02h05');
+  });
+
+  it('shows the limits of each unit', () => {
+    expect(formatDuration(0, 'HH:mm:ss')).toBe('00:00:00');
+    expect(formatDuration(duration(0, 59, 59), 'HH:mm:ss')).toBe('00:59:59');
+    expect(formatDuration(duration(1), 'HH:mm:ss')).toBe('01:00:00');
+    expect(formatDuration(duration(24), 'ddd HHhmm')).toBe('01d 00h00');
+  });
+
+  it('shows the total days after a month when months are not in the format', () => {
+    expect(formatDuration(duration(24 * 40, 1), 'ddd HHhmm')).toBe('40d 00h01');
+  });
+
+  it('shows 0 for a negative or invalid duration', () => {
+    expect(formatDuration(-5000, 'HH:mm:ss')).toBe('00:00:00');
+    expect(formatDuration(NaN, 'HH:mm:ss')).toBe('00:00:00');
+    expect(formatDuration(undefined, 'HH:mm:ss')).toBe('00:00:00');
   });
 });

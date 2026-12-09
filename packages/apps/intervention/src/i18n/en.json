@@ -30,7 +30,7 @@
   "Intervention_Type": "Type",
   "Intervention_Description": "Description",
   "Intervention_OnCallManagement": "On-call management",
-  "Intervention_TimerFormat": "ddd HHhmm",
+  "Intervention_TimerFormat": "HH:mm:ss",
   "Intervention_Code": "Code",
   "Intervention_Designation": "Designation",
   "Intervention_EquipmentFamily": "Equipment family",

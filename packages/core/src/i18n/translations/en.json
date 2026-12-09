@@ -95,6 +95,7 @@
   "Stopwatch_Status_Finished": "Finished",
   "Stopwatch_Status_Canceled": "Canceled",
   "Stopwatch_TimerFormat": "mm:ss",
+  "Stopwatch_DurationFormat": "HH:mm:ss",
   "Base_Day_Sun": "Sun",
   "Base_Day_Mon": "Mon",
   "Base_Day_Tue": "Tue",

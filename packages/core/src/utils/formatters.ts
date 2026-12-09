@@ -62,22 +62,34 @@ export function formatTime(dateInput: string, format: string): string {
   return format;
 }
 
+/* From the largest unit to the smallest. */
+const DURATION_UNITS: {
+  token: string;
+  unit: moment.unitOfTime.Base;
+  getPart: (duration: moment.Duration) => number;
+}[] = [
+  {token: 'MM', unit: 'months', getPart: _duration => _duration.months()},
+  {token: 'dd', unit: 'days', getPart: _duration => _duration.days()},
+  {token: 'HH', unit: 'hours', getPart: _duration => _duration.hours()},
+  {token: 'mm', unit: 'minutes', getPart: _duration => _duration.minutes()},
+  {token: 'ss', unit: 'seconds', getPart: _duration => _duration.seconds()},
+];
+
+/* The largest unit of the format shows the total (e.g. "430:10:48" with "HH:mm:ss"). */
 export function formatDuration(duration: number, format: string): string {
-  const _duration = moment.duration(duration);
+  const _duration = moment.duration(
+    Number.isFinite(duration) && duration > 0 ? duration : 0,
+  );
+  const largestUnit = DURATION_UNITS.find(({token}) => format.includes(token));
 
-  const months = _duration.months().toString().padStart(2, '0');
-  const days = _duration.days().toString().padStart(2, '0');
-  const hours = _duration.hours().toString().padStart(2, '0');
-  const minutes = _duration.minutes().toString().padStart(2, '0');
-  const seconds = _duration.seconds().toString().padStart(2, '0');
+  return DURATION_UNITS.reduce((result, {token, unit, getPart}) => {
+    const value =
+      token === largestUnit?.token
+        ? Math.floor(_duration.as(unit))
+        : getPart(_duration);
 
-  format = format.replace('MM', months);
-  format = format.replace('dd', days);
-  format = format.replace('HH', hours);
-  format = format.replace('mm', minutes);
-  format = format.replace('ss', seconds);
-
-  return format;
+    return result.replace(token, value.toString().padStart(2, '0'));
+  }, format);
 }
 
 export function formatScan(
