@@ -114,7 +114,7 @@ const FloatingTools = ({
             onPress: () =>
               isDirty
                 ? setAlertConfig({visible: true, onPress: onCreate})
-                : onCreate,
+                : onCreate?.(),
             color: Colors.infoColor,
             hideIf: createAction == null,
           },
@@ -139,7 +139,7 @@ const FloatingTools = ({
                     visible: true,
                     onPress: getOnPress(resetAction, onPressWrapper),
                   })
-                : getOnPress(resetAction, onPressWrapper),
+                : getOnPress(resetAction, onPressWrapper)(),
             color: Colors.cautionColor,
             closeOnPress: false,
           },
@@ -152,7 +152,7 @@ const FloatingTools = ({
                     visible: true,
                     onPress: getOnPress(deleteAction, onPressWrapper),
                   })
-                : getOnPress(deleteAction, onPressWrapper),
+                : getOnPress(deleteAction, onPressWrapper)(),
             color: Colors.errorColor,
             closeOnPress: true,
             hideIf: deleteAction == null,
