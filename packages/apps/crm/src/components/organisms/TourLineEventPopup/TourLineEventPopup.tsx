@@ -23,6 +23,7 @@ import {
   useTranslator,
   useNavigation,
   useDispatch,
+  usePermitted,
 } from '@axelor/aos-mobile-core';
 import {EventPartnerPicker} from '../../templates';
 import {updateTourLine} from '../../../features/tourLineSlice';
@@ -51,6 +52,9 @@ const TourLineEventPopup = ({
   const I18n = useTranslator();
   const dispatch = useDispatch();
   const navigation = useNavigation();
+  const {canCreate} = usePermitted({
+    modelName: 'com.axelor.apps.crm.db.Event',
+  });
 
   const [eventTourLine, setEventTourLine] = useState(null);
 
@@ -80,22 +84,24 @@ const TourLineEventPopup = ({
           onChange={setEventTourLine}
           style={styles.picker}
         />
-        <TouchableOpacity
-          onPress={() => {
-            onClose();
-            navigation.navigate('EventFormScreen', {
-              client: partner,
-              tourlineData,
-            });
-          }}>
-          <LabelText
-            style={styles.labelText}
-            iconName="plus-lg"
-            color={Colors.primaryColor.background}
-            title={I18n.t('Crm_CreateEvent')}
-            size={16}
-          />
-        </TouchableOpacity>
+        {canCreate && (
+          <TouchableOpacity
+            onPress={() => {
+              onClose();
+              navigation.navigate('EventFormScreen', {
+                client: partner,
+                tourlineData,
+              });
+            }}>
+            <LabelText
+              style={styles.labelText}
+              iconName="plus-lg"
+              color={Colors.primaryColor.background}
+              title={I18n.t('Crm_CreateEvent')}
+              size={16}
+            />
+          </TouchableOpacity>
+        )}
       </View>
     </Alert>
   );

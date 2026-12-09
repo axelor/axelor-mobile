@@ -47,6 +47,7 @@ function EventPlanningScreen({navigation}) {
   const [selectedStatus, setSelectedStatus] = useState([]);
   const [planningDate, setPlanningDate] = useState();
   const [assigned, setAssigned] = useState(true);
+  const [selectedDay, setSelectedDay] = useState<string>();
 
   const filterOnStatus = useCallback(
     list =>
@@ -151,13 +152,13 @@ function EventPlanningScreen({navigation}) {
           hideIf: !canCreate,
           onPress: () =>
             navigation.navigate('EventFormScreen', {
-              eventPlanningDate: planningDate,
+              eventPlanningDate: selectedDay,
             }),
           showInHeader: true,
         },
       ],
     });
-  }, [I18n, canCreate, planningDate, navigation]);
+  }, [I18n, canCreate, selectedDay, navigation]);
 
   const fetchData = useMemo(
     () => ({date: planningDate, isAssigned: assigned, userId}),
@@ -185,6 +186,9 @@ function EventPlanningScreen({navigation}) {
         fetchbyMonth={fetchItemsByMonth}
         manageAssignment
         computeAssignmentLocally={false}
+        onDateChange={date =>
+          setSelectedDay(new Date(`${date}T00:00:00`).toDateString())
+        }
       />
     </Screen>
   );
