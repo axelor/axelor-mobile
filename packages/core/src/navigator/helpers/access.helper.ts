@@ -131,10 +131,9 @@ function updateAccessibleMenus(
         menu => menu.technicalName === _key,
       );
       if (!isCustomizeMenuEnabled || accessibleMenu) {
-        enabledMenus[_key] = menus[_key];
-        if (accessibleMenu) {
-          enabledMenus[_key].order = accessibleMenu.menuOrder;
-        }
+        enabledMenus[_key] = accessibleMenu
+          ? {...menus[_key], order: accessibleMenu.menuOrder}
+          : menus[_key];
       }
     });
 

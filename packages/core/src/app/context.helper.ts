@@ -165,9 +165,9 @@ const addModuleTypeObjects = (
         const useWebContent =
           config.useWebContent ?? oldConfig?.useWebContent ?? false;
 
-        if (overrideMethod === 'rewrite') {
+        if (overrideMethod === 'rewrite' || oldConfig == null) {
           fields[fieldName] = config;
-        } else if (overrideMethod === 'add' && oldConfig != null) {
+        } else if (overrideMethod === 'add') {
           fields[fieldName] = {
             overrideMethod,
             useWebContent,
