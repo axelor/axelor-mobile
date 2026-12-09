@@ -1,0 +1,5 @@
+{
+  "title": "Form view: the form tools Add, Reset and Delete work again on a form without changes",
+  "type": "fix",
+  "packages": ["core"]
+}
