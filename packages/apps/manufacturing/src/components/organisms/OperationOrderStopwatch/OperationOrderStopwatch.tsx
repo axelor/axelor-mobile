@@ -108,7 +108,7 @@ const OperationOrderStopwatch = ({onPlay}: OperationOrderStopwatch) => {
         startTime={time}
         status={timerStatus}
         getTimerState={getTimerState}
-        timerFormat={I18n.t('Stopwatch_TimerFormat')}
+        timerFormat={I18n.t('Stopwatch_DurationFormat')}
         onPlay={handleStart}
         onPause={() => updateStatus(OperationOrder?.statusSelect.StandBy)}
         onStop={() => updateStatus(OperationOrder?.statusSelect.Finished)}
