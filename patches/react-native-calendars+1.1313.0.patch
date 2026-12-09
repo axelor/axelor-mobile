@@ -1,8 +1,29 @@
 diff --git a/node_modules/react-native-calendars/src/agenda/index.js b/node_modules/react-native-calendars/src/agenda/index.js
-index 30c113a..25a55e6 100644
+index 30c113a..d90e57e 100644
 --- a/node_modules/react-native-calendars/src/agenda/index.js
 +++ b/node_modules/react-native-calendars/src/agenda/index.js
-@@ -179,7 +179,10 @@ class Agenda extends Component {
+@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
+ import XDate from 'xdate';
+ import memoize from 'memoize-one';
+ import React, { Component } from 'react';
+-import { View, Dimensions, Animated } from 'react-native';
++import { View, Dimensions, Animated, Platform } from 'react-native';
+ import { extractCalendarListProps, extractReservationListProps } from '../componentUpdater';
+ import { xdateToData, toMarkingFormat } from '../interface';
+ import { sameDate, sameMonth } from '../dateutils';
+@@ -60,7 +60,10 @@ class Agenda extends Component {
+         this.scrollTimeout = undefined;
+         this.headerState = 'idle';
+         this.state = {
+-            scrollY: new Animated.Value(0),
++            // 0 is the expanded position. On iOS start at the collapsed position instead (any value
++            // above the agenda height is clamped to it): the views driven by scrollY do not always
++            // follow the first scroll of the scroll pad there, which left the calendar expanded.
++            scrollY: new Animated.Value(Platform.OS === 'ios' ? windowSize.height : 0),
+             calendarIsReady: false,
+             calendarScrollable: false,
+             firstReservationLoad: false,
+@@ -179,7 +182,10 @@ class Agenda extends Component {
          // scroll position actually changes (it would stay at 0, when scrolled to the top).
          this.setScrollPadPosition(this.initialScrollPadPosition(), false);
          // delay rendering calendar in full height because otherwise it still flickers sometimes

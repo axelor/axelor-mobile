@@ -1,0 +1,5 @@
+{
+  "title": "Planning view: collapse the calendar to the week of the selected day on iOS",
+  "type": "fix",
+  "packages": ["core"]
+}
