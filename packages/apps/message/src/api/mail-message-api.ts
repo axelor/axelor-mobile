@@ -162,7 +162,7 @@ export async function countUnreadMessages({
     criteria: createUnreadMessagesCriteria({model, modelId}),
     fieldKey: 'message_mailMessage',
     page: 0,
-    numberElementsByPage: null,
+    numberElementsByPage: 1,
     provider: 'model',
   });
 }

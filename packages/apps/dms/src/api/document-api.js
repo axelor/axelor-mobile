@@ -273,7 +273,7 @@ export async function countAttachedFiles({model, modelId}) {
     criteria: createCountAttachedFilesCriteria({model, modelId}),
     fieldKey: 'dms_document',
     page: 0,
-    numberElementsByPage: null,
+    numberElementsByPage: 1,
     provider: 'model',
   });
 }
