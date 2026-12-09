@@ -1,0 +1,5 @@
+{
+  "title": "Core: no more error at sign-in when the user has no access to a model whose selections come from the server; the web menu order of a session is no longer kept for the next session; a selection override with the add method is kept when the field has no selection yet; plannings list the items of a day by start time",
+  "type": "fix",
+  "packages": ["core"]
+}
