@@ -170,7 +170,7 @@ const TicketStopwatch = ({}) => {
           startTime={time}
           status={timerStatus}
           getTimerState={getTimerState}
-          timerFormat={I18n.t('Stopwatch_TimerFormat')}
+          timerFormat={I18n.t('Stopwatch_DurationFormat')}
           disableStop={timerStatus === StopwatchType.status.Paused}
           onPlay={() => updateStatus(Ticket.stopWatchStatus.start)}
           onPause={() => updateStatus(Ticket.stopWatchStatus.pause)}
