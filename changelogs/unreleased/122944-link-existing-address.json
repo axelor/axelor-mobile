@@ -1,0 +1,5 @@
+{
+  "title": "Client addresses: when addresses are shared between partners, link an existing address to a partner; the add button follows the same rights as the web form",
+  "type": "feat",
+  "packages": ["crm"]
+}
