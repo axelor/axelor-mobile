@@ -1,0 +1,5 @@
+{
+  "title": "Stock: the \"Add line\" header action of customer deliveries and supplier arrivals is no longer hidden when the line addition setting is not set",
+  "type": "fix",
+  "packages": ["stock"]
+}
