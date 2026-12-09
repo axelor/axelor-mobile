@@ -199,7 +199,7 @@ const SessionCard = ({
 
 const styles = StyleSheet.create({
   swipeContainer: {
-    width: Dimensions.get('window').width,
+    width: '100%',
   },
   cardContainer: {
     alignSelf: 'center',
