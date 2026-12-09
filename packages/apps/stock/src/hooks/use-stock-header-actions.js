@@ -100,7 +100,7 @@ const useCustomerDeliveryLineListActions = () => {
           iconColor: Colors.primaryColor.background,
           hideIf:
             !canCreate ||
-            !mobileSettings?.isCustomerDeliveryLineAdditionEnabled ||
+            mobileSettings?.isCustomerDeliveryLineAdditionEnabled === false ||
             customerDelivery?.statusSelect >= StockMove?.statusSelect.Realized,
           onPress: () =>
             navigation.navigate('CustomerDeliveryLineCreationScreen', {
@@ -404,7 +404,7 @@ const useSupplierArrivalLineListActions = () => {
           iconColor: Colors.primaryColor.background,
           hideIf:
             !canCreate ||
-            !mobileSettings?.isSupplierArrivalLineAdditionEnabled ||
+            mobileSettings?.isSupplierArrivalLineAdditionEnabled === false ||
             supplierArrival?.statusSelect >= StockMove?.statusSelect.Realized,
           onPress: () =>
             navigation.navigate('SupplierArrivalLineCreationScreen', {
