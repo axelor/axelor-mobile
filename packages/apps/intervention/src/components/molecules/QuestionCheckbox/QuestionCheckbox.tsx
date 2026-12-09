@@ -24,11 +24,13 @@ import {Checkbox} from '@axelor/aos-mobile-ui';
 interface QuestionCheckboxProps {
   defaultValue?: boolean;
   onChange?: (any: any) => void;
+  readonly?: boolean;
 }
 
 const QuestionCheckboxAux = ({
   defaultValue = null,
   onChange = () => {},
+  readonly = false,
 }: QuestionCheckboxProps) => {
   const {question} = useSelector((state: any) => state.intervention_question);
 
@@ -38,6 +40,7 @@ const QuestionCheckboxAux = ({
       title={question.checkboxName}
       isDefaultChecked={defaultValue}
       onChange={onChange}
+      disabled={readonly}
     />
   );
 };
@@ -52,9 +55,14 @@ const styles = StyleSheet.create({
 const QuestionCheckbox = ({
   defaultValue = null,
   onChange = () => {},
+  readonly = false,
 }: QuestionCheckboxProps) => {
   return (
-    <QuestionCheckboxAux defaultValue={defaultValue} onChange={onChange} />
+    <QuestionCheckboxAux
+      defaultValue={defaultValue}
+      onChange={onChange}
+      readonly={readonly}
+    />
   );
 };
 

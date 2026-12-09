@@ -30,6 +30,7 @@ interface SupplierSearchBarProps {
   navigate?: boolean;
   oneFilter?: boolean;
   onChange: (value: any) => void;
+  readonly?: boolean;
 }
 
 const SupplierSearchBar = ({
@@ -39,6 +40,7 @@ const SupplierSearchBar = ({
   showDetailsPopup = true,
   navigate = false,
   oneFilter = false,
+  readonly = false,
 }: SupplierSearchBarProps) => {
   const I18n = useTranslator();
   const dispatch = useDispatch();
@@ -78,6 +80,7 @@ const SupplierSearchBar = ({
       isListEnd={isListEndSupplier}
       navigate={navigate}
       oneFilter={oneFilter}
+      readonly={readonly}
     />
   );
 };
