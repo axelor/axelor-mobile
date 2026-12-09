@@ -27,7 +27,6 @@ import {
   Image,
   Icon,
 } from '@axelor/aos-mobile-ui';
-import {deleteMetaFile} from '../../../api/metafile-api';
 import {useActionApi} from '../../../apiProviders';
 import {useTranslator} from '../../../i18n';
 import {handleDocumentSelection, openFileInExternalApp} from '../../../tools';
@@ -207,15 +206,7 @@ const UploadFileInput = ({
     [getFileName, handleUpload, returnBase64String],
   );
 
-  const handleFileDelete = async () => {
-    if (isMetaFile(selectedFile)) {
-      try {
-        await deleteMetaFile(selectedFile?.id);
-      } catch (error) {
-        console.log('Could not delete the file:', error);
-      }
-    }
-
+  const handleFileDelete = () => {
     manageFileLocally && setSelectedFile(null);
     onUpload(null);
   };
