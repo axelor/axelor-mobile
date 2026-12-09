@@ -158,7 +158,7 @@ export async function getNumberTimerByDate({userId, date}) {
     model: 'com.axelor.apps.hr.db.TSTimer',
     criteria: createNumberTimerByDateCriteria(userId, date),
     fieldKey: 'hr_timer',
-    numberElementsByPage: null,
+    numberElementsByPage: 1,
     page: 0,
     provider: 'model',
   });
