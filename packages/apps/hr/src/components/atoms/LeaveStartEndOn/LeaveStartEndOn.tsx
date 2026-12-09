@@ -31,6 +31,7 @@ interface LeaveStartEndOnProps {
   endOn: number;
   onStartOnChange: (value: number) => void;
   onEndOnChange: (value: number) => void;
+  readonly?: boolean;
 }
 
 const LeaveStartEndOn = ({
@@ -38,6 +39,7 @@ const LeaveStartEndOn = ({
   endOn,
   onStartOnChange,
   onEndOnChange,
+  readonly = false,
 }: LeaveStartEndOnProps) => {
   const I18n = useTranslator();
   const {LeaveRequest} = useTypes();
@@ -69,6 +71,7 @@ const LeaveStartEndOn = ({
           labelField="title"
           valueField="key"
           emptyValue={false}
+          readonly={readonly}
         />
       );
     },
@@ -80,6 +83,7 @@ const LeaveStartEndOn = ({
       endOn,
       onStartOnChange,
       onEndOnChange,
+      readonly,
     ],
   );
 
