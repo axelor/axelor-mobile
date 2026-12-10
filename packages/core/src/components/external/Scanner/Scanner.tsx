@@ -94,6 +94,19 @@ const Scanner = () => {
         },
       },
     });
+
+    sendCommand(DATAWEDGE_API.SET_CONFIG, {
+      PROFILE_NAME: appConfig.profileName,
+      PROFILE_ENABLED: 'true',
+      CONFIG_MODE: 'UPDATE',
+      PLUGIN_CONFIG: {
+        PLUGIN_NAME: 'KEYSTROKE',
+        RESET_CONFIG: 'true',
+        PARAM_LIST: {
+          keystroke_output_enabled: 'false',
+        },
+      },
+    });
   }, [
     appConfig.intentAction,
     appConfig.packageName,
