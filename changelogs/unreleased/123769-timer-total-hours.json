@@ -1,6 +1,0 @@
-{
-  "title": "Stopwatch: show the total hours, minutes and seconds so the timer never goes back to 0 after an hour",
-  "type": "fix",
-  "packages": ["core", "manufacturing", "helpdesk", "intervention", "hr"],
-  "description": "The operation order and ticket stopwatches now use the new translation key `Stopwatch_DurationFormat` (HH:mm:ss). `Stopwatch_TimerFormat` is kept with its old value (mm:ss) for custom apps: its minutes now keep counting after an hour instead of going back to 0. The intervention timer (`Intervention_TimerFormat`) now shows the total hours, minutes and seconds (HH:mm:ss) instead of days and hours, like the total duration of the intervention in the ERP."
-}

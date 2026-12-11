@@ -1,5 +1,0 @@
-{
-  "title": "Core: quantities and prices use the server's number of decimals as soon as the app is signed in; numbers and booleans saved in the app storage are read back correctly",
-  "type": "fix",
-  "packages": ["core"]
-}

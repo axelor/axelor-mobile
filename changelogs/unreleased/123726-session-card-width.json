@@ -1,5 +1,0 @@
-{
-  "title": "Sessions: the session cards fill the available width after the window size changes, instead of running past the edge of the screen",
-  "type": "fix",
-  "packages": ["core"]
-}

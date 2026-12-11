@@ -1,5 +1,0 @@
-{
-  "title": "Message, DMS, HR: the count requests of the header badges and of the day separators no longer load every matching row",
-  "type": "fix",
-  "packages": ["message", "dms", "hr"]
-}

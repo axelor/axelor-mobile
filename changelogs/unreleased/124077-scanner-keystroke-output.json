@@ -1,5 +1,0 @@
-{
-  "title": "Scanner: on Zebra devices, scans are no longer also typed into the focused text field (DataWedge keystroke output is turned off in the app's profile)",
-  "type": "fix",
-  "packages": ["core"]
-}

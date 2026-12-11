@@ -1,5 +1,0 @@
-{
-  "title": "Event planning: \"Create event\" starts the new event on the selected day instead of the 1st of the month; Tour: hide \"Create event\" on a tour line for users who cannot create events",
-  "type": "fix",
-  "packages": ["core", "crm"]
-}
