@@ -18,6 +18,7 @@
 
 import {
   createStandardSearch,
+  formatDate,
   getSearchCriterias,
 } from '@axelor/aos-mobile-core';
 
@@ -44,7 +45,7 @@ const createEmployeeCriteria = (searchValue, hireDate, payCompany) => {
         {
           fieldName: 'user.expiresOn',
           operator: '>=',
-          value: new Date().toISOString().split('T')[0],
+          value: formatDate(new Date(), 'YYYY-MM-DD'),
         },
       ],
     },

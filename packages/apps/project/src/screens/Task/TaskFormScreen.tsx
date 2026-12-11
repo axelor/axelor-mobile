@@ -20,6 +20,7 @@ import React, {useCallback, useMemo} from 'react';
 import {
   useSelector,
   FormView,
+  formatDate,
   isEmpty,
   useTypes,
 } from '@axelor/aos-mobile-core';
@@ -46,7 +47,7 @@ const TaskFormScreen = ({navigation, route}) => {
     () => ({
       project,
       projectReadonly: true,
-      taskDate: new Date().toISOString().split('T')[0],
+      taskDate: formatDate(new Date(), 'YYYY-MM-DD'),
       progress: 0,
       typeSelect: ProjectTask?.typeSelect.Task,
       activeSprint:
