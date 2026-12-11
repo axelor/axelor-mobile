@@ -1,0 +1,5 @@
+{
+  "title": "Sign in: load the user with its details, so the dashboard and web view menus follow the roles of its group",
+  "type": "fix",
+  "packages": ["core"]
+}
