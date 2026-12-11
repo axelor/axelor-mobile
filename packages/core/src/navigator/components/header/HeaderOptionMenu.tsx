@@ -24,6 +24,8 @@ import {useSelector} from '../../../redux/hooks';
 import HeaderOptionMenuItem from './HeaderOptionMenuItem';
 
 const SMALLEST_WINDOW_WIDTH = 300;
+// A constant default, so the effect that resolves the generic actions does not run after every render
+const NO_GENERIC_ACTIONS: GenericHeaderActions = {};
 
 interface HeaderOptionMenuProps {
   model?: string;
@@ -37,7 +39,7 @@ const HeaderOptionMenu = ({
   model,
   modelId,
   actions = [],
-  genericActions = {},
+  genericActions = NO_GENERIC_ACTIONS,
   options,
 }: HeaderOptionMenuProps) => {
   const {mobileSettings} = useSelector(state => state.appConfig);
