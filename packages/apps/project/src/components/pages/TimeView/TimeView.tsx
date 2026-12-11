@@ -18,7 +18,12 @@
 
 import React, {ReactNode, useEffect, useMemo, useState} from 'react';
 import {StyleSheet, View} from 'react-native';
-import {FormView, useDispatch, useSelector} from '@axelor/aos-mobile-core';
+import {
+  formatDate,
+  FormView,
+  useDispatch,
+  useSelector,
+} from '@axelor/aos-mobile-core';
 import {HeaderContainer} from '@axelor/aos-mobile-ui';
 import {updateProject} from '@axelor/aos-mobile-hr';
 import {clearReset} from '../../../features/timesheetLinesSlice';
@@ -45,7 +50,7 @@ const TimeView = ({
       project,
       projectTask,
       isTaskLog: projectTask != null,
-      date: new Date().toISOString().split('T')[0],
+      date: formatDate(new Date(), 'YYYY-MM-DD'),
       useDuration: false,
     };
   }, [project, projectTask]);

@@ -59,13 +59,13 @@ export const getPreviousMonth = (date: Date, months: number = 1): Date => {
 
 export const getStartOfDay = (date: Date): Date => {
   const _date = new Date(date);
-  _date.setUTCHours(0, 0, 0, 0);
+  _date.setHours(0, 0, 0, 0);
   return _date;
 };
 
 export const getEndOfDay = (date: Date): Date => {
   const _date = new Date(date);
-  _date.setUTCHours(24, 0, 0, 0);
+  _date.setHours(24, 0, 0, 0);
   return _date;
 };
 

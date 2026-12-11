@@ -18,6 +18,7 @@
 
 import React, {useCallback, useEffect, useMemo} from 'react';
 import {
+  formatDate,
   FormView,
   useDispatch,
   useNavigation,
@@ -47,7 +48,7 @@ const TeamTaskDetailsScreen = ({route}: any) => {
         : {
             priority: TeamTask?.priority.Normal,
             status: TeamTask?.status.New,
-            taskDate: new Date().toISOString().split('T')[0],
+            taskDate: formatDate(new Date(), 'YYYY-MM-DD'),
           },
     [
       TeamTask?.priority.Normal,

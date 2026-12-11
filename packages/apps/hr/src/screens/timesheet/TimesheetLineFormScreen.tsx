@@ -18,6 +18,7 @@
 
 import React, {useCallback, useEffect, useMemo} from 'react';
 import {
+  formatDate,
   FormView,
   headerActionsProvider,
   useDispatch,
@@ -87,7 +88,7 @@ const TimesheetLineFormScreen = ({route, navigation}: any) => {
 
   const creationDefaultValue = useMemo(
     () => ({
-      date: date ?? new Date().toISOString().split('T')[0],
+      date: date ?? formatDate(new Date(), 'YYYY-MM-DD'),
       product: user?.employee?.product,
       useDuration: true,
       ...creationValues,
