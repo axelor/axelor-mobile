@@ -25,7 +25,17 @@ import {objectFieldsProvider} from '../../apiProviders';
 import {initSelections} from '../../selections';
 import {addModuleModels} from '../context.helper';
 import {useModules} from './ModuleProvider';
-import {Models} from './types';
+import {Models, Module} from './types';
+
+export const getModulesModels = (modules: Module[]): Models =>
+  modules
+    .filter(_module => _module.models)
+    .reduce(addModuleModels, {
+      objectFields: {...core_modelAPI},
+      sortFields: {...core_sortFields},
+      searchFields: {...core_searchFields},
+      typeObjects: [],
+    });
 
 export const useModulesInitialisation = () => {
   const {modules} = useModules();
@@ -43,15 +53,7 @@ export const useModulesInitialisation = () => {
   useBackgroundFunction(modulesBackgroundFunctions);
 
   const modulesObjectFields: Models = useMemo(
-    () =>
-      modules
-        .filter(_module => _module.models)
-        .reduce(addModuleModels, {
-          objectFields: {...core_modelAPI},
-          sortFields: {...core_sortFields},
-          searchFields: {...core_searchFields},
-          typeObjects: [],
-        }),
+    () => getModulesModels(modules),
     [modules],
   );
 
