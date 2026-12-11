@@ -23,11 +23,12 @@ import {
   Writing,
   WritingStyles,
 } from '@axelor/aos-mobile-ui';
-import {Module, modulesProvider} from './modules';
+import {getModulesModels, Module, modulesProvider} from './modules';
 import ContextsProvider from './ContextsProvider';
 import ContextedApplication from './ContextedApplication';
 import {authModule} from '../auth';
 import {RouterProvider} from '../config';
+import {objectFieldsProvider} from '../apiProviders';
 import {ApiProviderConfig} from '../apiProviders/config';
 import {proxy, releaseConfig, versionCheckConfig} from './types';
 import {RouteSwitcher} from '../config/RouterProvider';
@@ -96,6 +97,9 @@ const Application = ({
         .filter(_module => _module.moduleRegister)
         .flatMap(_module => _module.moduleRegister),
     );
+
+    // The requests sent at sign-in need the fields before the menus are displayed.
+    objectFieldsProvider.init(getModulesModels(modules));
   }, [modules]);
 
   useEffect(() => {
