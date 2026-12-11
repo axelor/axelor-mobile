@@ -18,6 +18,7 @@
 
 import React, {useCallback, useEffect, useMemo} from 'react';
 import {
+  formatDate,
   FormView,
   useDispatch,
   useSelector,
@@ -88,7 +89,7 @@ const EquipmentFormView = ({navigation, route}: any) => {
       partner: intervention.deliveredPartner,
       inService: true,
       typeSelect: Equipment?.typeSelect.Equipment,
-      commissioningDate: new Date().toISOString().split('T')[0],
+      commissioningDate: formatDate(new Date(), 'YYYY-MM-DD'),
     }),
     [Equipment?.typeSelect, intervention.deliveredPartner],
   );

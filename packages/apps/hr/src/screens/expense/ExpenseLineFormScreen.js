@@ -19,6 +19,7 @@
 import React, {useCallback, useEffect, useMemo} from 'react';
 import {
   fetchCompanies,
+  formatDate,
   FormView,
   useDispatch,
   useSelector,
@@ -140,10 +141,7 @@ const ExpenseLineFormScreen = ({route, navigation}) => {
     ],
   );
 
-  const _defaultDate = useMemo(
-    () => new Date().toISOString().split('T')[0],
-    [],
-  );
+  const _defaultDate = useMemo(() => formatDate(new Date(), 'YYYY-MM-DD'), []);
 
   const creationDefaultValue = useMemo(() => {
     const defaultCurrency = mobileSettings?.isMultiCurrencyEnabled

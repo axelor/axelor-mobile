@@ -30,6 +30,7 @@ import {
   useThemeColor,
 } from '@axelor/aos-mobile-ui';
 import {useTranslator} from '../../../../i18n';
+import {formatDate} from '../../../../utils';
 import {
   DisplayField,
   getColSpanWidth,
@@ -209,7 +210,15 @@ const Field = ({
             style={fieldStyle}
             title={I18n.t(_field.titleKey)}
             mode={_field.type as 'date' | 'datetime' | 'time'}
-            defaultDate={value ? new Date(value) : undefined}
+            defaultDate={
+              value
+                ? new Date(
+                    /^\d{4}-\d{2}-\d{2}$/.test(value)
+                      ? `${value}T00:00:00`
+                      : value,
+                  )
+                : undefined
+            }
             onDateChange={_date => {
               if (_date) {
                 const isoDate = _date.toISOString();
@@ -217,7 +226,11 @@ const Field = ({
                   handleChange(isoDate);
                 } else {
                   const tmp = isoDate?.split('T');
-                  handleChange(_field.type === 'date' ? tmp[0] : tmp[1]);
+                  handleChange(
+                    _field.type === 'date'
+                      ? formatDate(_date, 'YYYY-MM-DD')
+                      : tmp[1],
+                  );
                 }
               } else {
                 handleChange(null);
