@@ -3,6 +3,127 @@ title: 8.5.0
 tags: Changelog
 ---
 
+## [8.5.35] (2026-12-11)
+
+### @axelor/aos-mobile-core
+
+#### Fixes
+
+- Planning view: collapse the calendar to the week of the selected day on iOS
+- Code highlighter: do not crash when showing code, such as the offline request details
+- Form view: the form tools Add, Reset and Delete work again on a form without changes
+- Sessions: the session cards fill the available width after the window size changes, instead of running past the edge of the screen
+- Event planning: "Create event" starts the new event on the selected day instead of the 1st of the month; Tour: hide "Create event" on a tour line for users who cannot create events
+- Core: quantities and prices use the server's number of decimals as soon as the app is signed in; numbers and booleans saved in the app storage are read back correctly
+- Core: no more error at sign-in when the user has no access to a model whose selections come from the server; the web menu order of a session is no longer kept for the next session; a selection override with the add method is kept when the field has no selection yet; plannings list the items of a day by start time
+- Stopwatch: show the total hours, minutes and seconds so the timer never goes back to 0 after an hour
+
+<details>
+The operation order and ticket stopwatches now use the new translation key `Stopwatch_DurationFormat` (HH:mm:ss). `Stopwatch_TimerFormat` is kept with its old value (mm:ss) for custom apps: its minutes now keep counting after an hour instead of going back to 0. The intervention timer (`Intervention_TimerFormat`) now shows the total hours, minutes and seconds (HH:mm:ss) instead of days and hours, like the total duration of the intervention in the ERP.
+</details>
+
+- File input: removing a file no longer deletes it on the server before the record is saved
+- Sign in: load the user with its details, so the dashboard and web view menus follow the roles of its group
+- Scanner: on Zebra devices, scans are no longer also typed into the focused text field (DataWedge keystroke output is turned off in the app's profile)
+- Header menu: stop the endless re-render when no generic actions are passed
+- Dates: start new records on the local date and filter by day on the local day instead of the UTC day
+
+### @axelor/aos-mobile-ui
+
+#### Fixes
+
+- Storybook: display the stories again
+- Image: show the placeholder on the first display of a record without a picture
+
+### @axelor/aos-mobile-message
+
+#### Fixes
+
+- Message, DMS, HR: the count requests of the header badges and of the day separators no longer load every matching row
+
+### @axelor/aos-mobile-dms
+
+#### Fixes
+
+- DMS: offer document creation when at least one of folder or file creation is allowed, the same way in All documents and on the paperclip
+- Message, DMS, HR: the count requests of the header badges and of the day separators no longer load every matching row
+
+### @axelor/aos-mobile-purchase
+
+#### Fixes
+
+- Forms: the intervention note type, intervention question checkbox, purchase supplier, CRM event dates and leave dates fields are locked when the form is read-only
+
+### @axelor/aos-mobile-project
+
+#### Fixes
+
+- Dates: start new records on the local date and filter by day on the local day instead of the UTC day
+
+### @axelor/aos-mobile-intervention
+
+#### Fixes
+
+- Forms: the intervention note type, intervention question checkbox, purchase supplier, CRM event dates and leave dates fields are locked when the form is read-only
+- Stopwatch: show the total hours, minutes and seconds so the timer never goes back to 0 after an hour
+
+<details>
+The operation order and ticket stopwatches now use the new translation key `Stopwatch_DurationFormat` (HH:mm:ss). `Stopwatch_TimerFormat` is kept with its old value (mm:ss) for custom apps: its minutes now keep counting after an hour instead of going back to 0. The intervention timer (`Intervention_TimerFormat`) now shows the total hours, minutes and seconds (HH:mm:ss) instead of days and hours, like the total duration of the intervention in the ERP.
+</details>
+
+- Dates: start new records on the local date and filter by day on the local day instead of the UTC day
+
+### @axelor/aos-mobile-hr
+
+#### Fixes
+
+- Forms: the intervention note type, intervention question checkbox, purchase supplier, CRM event dates and leave dates fields are locked when the form is read-only
+- Message, DMS, HR: the count requests of the header badges and of the day separators no longer load every matching row
+- Stopwatch: show the total hours, minutes and seconds so the timer never goes back to 0 after an hour
+
+<details>
+The operation order and ticket stopwatches now use the new translation key `Stopwatch_DurationFormat` (HH:mm:ss). `Stopwatch_TimerFormat` is kept with its old value (mm:ss) for custom apps: its minutes now keep counting after an hour instead of going back to 0. The intervention timer (`Intervention_TimerFormat`) now shows the total hours, minutes and seconds (HH:mm:ss) instead of days and hours, like the total duration of the intervention in the ERP.
+</details>
+
+- Dates: start new records on the local date and filter by day on the local day instead of the UTC day
+
+### @axelor/aos-mobile-helpdesk
+
+#### Fixes
+
+- Stopwatch: show the total hours, minutes and seconds so the timer never goes back to 0 after an hour
+
+<details>
+The operation order and ticket stopwatches now use the new translation key `Stopwatch_DurationFormat` (HH:mm:ss). `Stopwatch_TimerFormat` is kept with its old value (mm:ss) for custom apps: its minutes now keep counting after an hour instead of going back to 0. The intervention timer (`Intervention_TimerFormat`) now shows the total hours, minutes and seconds (HH:mm:ss) instead of days and hours, like the total duration of the intervention in the ERP.
+</details>
+
+### @axelor/aos-mobile-crm
+
+#### Features
+
+- Client addresses: when addresses are shared between partners, link an existing address to a partner; the add button follows the same rights as the web form
+
+#### Fixes
+
+- Event planning: "Create event" starts the new event on the selected day instead of the 1st of the month; Tour: hide "Create event" on a tour line for users who cannot create events
+- Forms: the intervention note type, intervention question checkbox, purchase supplier, CRM event dates and leave dates fields are locked when the form is read-only
+
+### @axelor/aos-mobile-manufacturing
+
+#### Fixes
+
+- Stopwatch: show the total hours, minutes and seconds so the timer never goes back to 0 after an hour
+
+<details>
+The operation order and ticket stopwatches now use the new translation key `Stopwatch_DurationFormat` (HH:mm:ss). `Stopwatch_TimerFormat` is kept with its old value (mm:ss) for custom apps: its minutes now keep counting after an hour instead of going back to 0. The intervention timer (`Intervention_TimerFormat`) now shows the total hours, minutes and seconds (HH:mm:ss) instead of days and hours, like the total duration of the intervention in the ERP.
+</details>
+
+### @axelor/aos-mobile-stock
+
+#### Fixes
+
+- Stock: the "Add line" header action of customer deliveries and supplier arrivals is no longer hidden when the line addition setting is not set
+
 ## [8.5.34] (2026-11-26)
 
 ### @axelor/aos-mobile-core
@@ -1097,6 +1218,7 @@ The configuration should be registered using the useMassIndicatorRegister hook.
 
 - StockLocationSearchBar: rename readonly prop
 
+[8.5.35]: https://github.com/axelor/axelor-mobile/compare/8.5.34...8.5.35
 [8.5.34]: https://github.com/axelor/axelor-mobile/compare/8.5.33...8.5.34
 [8.5.33]: https://github.com/axelor/axelor-mobile/compare/8.5.32...8.5.33
 [8.5.32]: https://github.com/axelor/axelor-mobile/compare/8.5.31...8.5.32

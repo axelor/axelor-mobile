@@ -1,5 +1,0 @@
-{
-  "title": "DMS: offer document creation when at least one of folder or file creation is allowed, the same way in All documents and on the paperclip",
-  "type": "fix",
-  "packages": ["dms"]
-}

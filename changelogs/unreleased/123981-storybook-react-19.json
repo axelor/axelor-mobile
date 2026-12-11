@@ -1,5 +1,0 @@
-{
-  "title": "Storybook: display the stories again",
-  "type": "fix",
-  "packages": ["ui"]
-}
