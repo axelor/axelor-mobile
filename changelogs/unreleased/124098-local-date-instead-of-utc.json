@@ -1,5 +1,0 @@
-{
-  "title": "Dates: start new records on the local date and filter by day on the local day instead of the UTC day",
-  "type": "fix",
-  "packages": ["core", "hr", "intervention", "project", "team"]
-}

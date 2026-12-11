@@ -1,5 +1,0 @@
-{
-  "title": "Header menu: stop the endless re-render when no generic actions are passed",
-  "type": "fix",
-  "packages": ["core"]
-}

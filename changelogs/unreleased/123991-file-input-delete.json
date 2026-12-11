@@ -1,5 +1,0 @@
-{
-  "title": "File input: removing a file no longer deletes it on the server before the record is saved",
-  "type": "fix",
-  "packages": ["core"]
-}

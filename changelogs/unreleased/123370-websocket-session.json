@@ -1,5 +1,0 @@
-{
-  "title": "Sign in: keep the session the server opens at sign-in, so the websocket connects and the unread messages badge shows",
-  "type": "fix",
-  "packages": ["core"]
-}
