@@ -87,14 +87,14 @@ const Image = ({
 
   useEffect(() => {
     if (source != null) {
-      const id = setTimeout(() => setValid(true));
+      const id = setTimeout(() => setValid(!emptyImageUris.has(uri)));
       timeOutReload.current = id;
 
       return () => {
         clearTimeout(timeOutReload.current);
       };
     }
-  }, [source]);
+  }, [source, uri]);
 
   if (
     source == null ||

@@ -1,0 +1,5 @@
+{
+  "title": "Image: show the placeholder on the first display of a record without a picture",
+  "type": "fix",
+  "packages": ["ui"]
+}
