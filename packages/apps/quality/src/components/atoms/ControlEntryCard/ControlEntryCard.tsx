@@ -21,6 +21,7 @@ import {StyleSheet} from 'react-native';
 import {ObjectCard, ProgressBar} from '@axelor/aos-mobile-ui';
 import {
   DateDisplay,
+  useIsFocused,
   useTranslator,
   useTypes,
   useTypeHelpers,
@@ -46,6 +47,7 @@ const ControlEntryCard = ({
   controlEntryId,
 }: ControlEntryCardProps) => {
   const I18n = useTranslator();
+  const isFocused = useIsFocused();
   const {ControlEntry, ControlEntrySample} = useTypes();
   const {getItemColor} = useTypeHelpers();
 
@@ -54,6 +56,8 @@ const ControlEntryCard = ({
   const [numberSampleFilled, setNumberSampleFilled] = useState<number>(0);
 
   useEffect(() => {
+    if (!isFocused) return;
+
     isMounted.current = true;
 
     searchControlEntrySampleApi({controlEntryId: controlEntryId})
@@ -82,7 +86,7 @@ const ControlEntryCard = ({
     return () => {
       isMounted.current = false;
     };
-  }, [ControlEntrySample?.resultSelect, controlEntryId]);
+  }, [ControlEntrySample?.resultSelect, controlEntryId, isFocused]);
 
   const borderStyle = useMemo(() => {
     return getStyles(
