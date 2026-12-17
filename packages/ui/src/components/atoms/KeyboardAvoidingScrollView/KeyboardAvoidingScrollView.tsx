@@ -64,7 +64,11 @@ const KeyboardAvoidingScrollView = ({
   return (
     <KeyboardAvoidingView
       testID="keyboardAvoidingView"
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={
+        Platform.OS === 'ios' || Number(Platform.Version) >= 35
+          ? 'padding'
+          : undefined
+      }
       style={[styles.containerKeyboard, getZIndexStyles(5)]}
       keyboardVerticalOffset={
         Platform.OS === 'ios'
