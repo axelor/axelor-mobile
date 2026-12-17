@@ -50,6 +50,9 @@ const CustomerDeliverySearchLineContainer = ({}) => {
 
   const {mobileSettings} = useSelector(state => state.appConfig);
   const {customerDelivery} = useSelector(state => state.customerDelivery);
+  const {customerDeliveryLineList: storeLineList} = useSelector(
+    state => state.customerDeliveryLine,
+  );
   const {customerDeliveryLineList, totalNumberLines} =
     useCustomerLinesWithRacks(customerDelivery);
 
@@ -136,6 +139,7 @@ const CustomerDeliverySearchLineContainer = ({}) => {
         stockMoveId={customerDelivery.id}
         stockMoveStatus={customerDelivery.statusSelect}
         totalLines={totalNumberLines}
+        lines={storeLineList}
         onRefresh={handleRefresh}
         handleShowLine={handleLineSearch}
       />
