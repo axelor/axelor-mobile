@@ -1,0 +1,5 @@
+{
+  "title": "User: keep the user provider in step with the active user when it is kept or its stock location changes",
+  "type": "fix",
+  "packages": ["core"]
+}

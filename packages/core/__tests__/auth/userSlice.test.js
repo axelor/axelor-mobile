@@ -24,7 +24,9 @@ jest.mock('../../src/auth/api/user-api', () => ({
   getLoggedUser: jest.fn(),
   postUser: jest.fn(),
 }));
-jest.mock('../../src/config', () => ({userProvider: {setUser: jest.fn()}}));
+jest.mock('../../src/config', () => ({
+  userProvider: {setUser: jest.fn(), getUser: jest.fn()},
+}));
 
 const loadedUser = {id: 1, name: 'Admin', companySet: [{id: 1}, {id: 2}]};
 
