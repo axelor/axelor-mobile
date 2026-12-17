@@ -23,6 +23,7 @@ import {checkNullString, getCommonStyles} from '../../../utils';
 import {useOutsideClickHandler} from '../../../hooks';
 import {SelectionContainer, MultiValuePickerButton} from '../../molecules';
 import {Text} from '../../atoms';
+import SearchDetailsPopUp from '../AutoCompleteSearch/SearchDetailsPopUp';
 
 interface Item {
   color: Color;
@@ -42,6 +43,14 @@ interface MultiValuePickerProps {
   required?: boolean;
   placeholder?: string;
   translator?: (key: string, values?: Object) => string;
+  /**
+   * Searches the items on the server: the list opens in a popup with a search
+   * input, and the selection always follows `defaultItems`.
+   */
+  fetchData?: (options: {page?: number; searchValue?: string}) => void;
+  loadingList?: boolean;
+  moreLoading?: boolean;
+  isListEnd?: boolean;
 }
 
 const MultiValuePicker = ({
@@ -56,12 +65,19 @@ const MultiValuePicker = ({
   readonly = false,
   required = false,
   translator,
+  fetchData,
+  loadingList,
+  moreLoading,
+  isListEnd,
 }: MultiValuePickerProps) => {
   const Colors = useThemeColor();
 
   const [pickerIsOpen, setPickerIsOpen] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
-  const [selectedItemList, setSelectedItemList] = useState(defaultItems as any);
+  const [localItemList, setLocalItemList] = useState(defaultItems as any);
+
+  const isSearchable = fetchData != null;
+  const selectedItemList: any = isSearchable ? defaultItems : localItemList;
 
   const wrapperRef = useRef(null);
   const selectionWrapperRef = useRef(null);
@@ -71,7 +87,7 @@ const MultiValuePicker = ({
       setPickerIsOpen(false);
       setIsFocused(false);
     },
-    activationCondition: pickerIsOpen,
+    activationCondition: pickerIsOpen && !isSearchable,
   });
 
   const togglePicker = useCallback(() => {
@@ -93,7 +109,7 @@ const MultiValuePicker = ({
       } else {
         newSelectedItemList = [...selectedItemList, itemValue];
       }
-      setSelectedItemList(newSelectedItemList);
+      setLocalItemList(newSelectedItemList);
       onValueChange(newSelectedItemList);
     },
     [onValueChange, selectedItemList],
@@ -137,12 +153,34 @@ const MultiValuePicker = ({
           commonStyles.filterAlign,
           isFocused && commonStyles.inputFocused,
           styles.content,
+          isSearchable && styles.wrapContent,
           pickerStyle,
         ]}
         onPressItem={handleValueChange}
         readonly={readonly}
+        wrapItems={isSearchable}
       />
-      {pickerIsOpen ? (
+      {pickerIsOpen && isSearchable && !readonly ? (
+        <SearchDetailsPopUp
+          isVisible={true}
+          objectList={listItems}
+          placeholder={placeholder}
+          displayValue={(item: Item) => item.title}
+          onClose={togglePicker}
+          onConfirm={togglePicker}
+          onSelect={handleValueChange}
+          isItemSelected={(item: Item) =>
+            selectedItemList.some((_i: Item) => _i.key === item.key)
+          }
+          selectLastItem={false}
+          fetchData={fetchData}
+          loadingList={loadingList}
+          moreLoading={moreLoading}
+          isListEnd={isListEnd}
+          translator={translator}
+        />
+      ) : null}
+      {pickerIsOpen && !isSearchable ? (
         <SelectionContainer
           wrapperRef={selectionWrapperRef}
           objectList={listItems}
@@ -179,6 +217,9 @@ const getStyles = (Colors: ThemeColors, _required: boolean) =>
       borderWidth: 1,
       marginHorizontal: 0,
       minHeight: 40,
+    },
+    wrapContent: {
+      height: 'auto',
     },
   });
 

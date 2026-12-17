@@ -1,0 +1,5 @@
+{
+  "title": "Custom fields: add and remove values of many-to-many and one-to-many fields",
+  "type": "fix",
+  "packages": ["core", "ui"]
+}

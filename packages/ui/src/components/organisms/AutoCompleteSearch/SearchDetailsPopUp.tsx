@@ -31,6 +31,7 @@ interface SearchDetailsPopUpProps {
   displayValue?: (item: any) => string;
   onClose?: () => void;
   onSelect?: (item: any) => void;
+  onConfirm?: () => void;
   fetchData?: ({
     page,
     searchValue,
@@ -41,6 +42,8 @@ interface SearchDetailsPopUpProps {
   loadingList?: boolean;
   moreLoading?: boolean;
   isListEnd?: boolean;
+  selectLastItem?: boolean;
+  isItemSelected?: (item: any) => boolean;
   translator?: (translationKey: string) => string;
 }
 
@@ -52,10 +55,13 @@ const SearchDetailsPopUp = ({
   displayValue,
   onClose,
   onSelect,
+  onConfirm,
   fetchData,
   loadingList,
   moreLoading,
   isListEnd,
+  selectLastItem,
+  isItemSelected,
   translator,
 }: SearchDetailsPopUpProps) => {
   const [searchText, setSearchText] = useState<string>();
@@ -81,7 +87,13 @@ const SearchDetailsPopUp = ({
       cancelButtonConfig={{
         showInHeader: true,
         onPress: onClose,
-      }}>
+      }}
+      confirmButtonConfig={
+        onConfirm && {
+          title: translator?.('Base_OK') ?? 'OK',
+          onPress: onConfirm,
+        }
+      }>
       <View style={styles.container}>
         <AutoCompleteSearch
           objectList={objectList}
@@ -91,6 +103,7 @@ const SearchDetailsPopUp = ({
           placeholder={placeholder}
           oneFilter={true}
           showDetailsPopup={false}
+          selectLastItem={selectLastItem}
           style={styles.input}
         />
         <ScrollList
@@ -101,7 +114,9 @@ const SearchDetailsPopUp = ({
             <ItemCard
               onSelect={() => onSelect(item)}
               title={displayValue(item)}
-              isSelected={value === displayValue(item)}
+              isSelected={
+                isItemSelected?.(item) ?? value === displayValue(item)
+              }
             />
           )}
           fetchData={scrollAPI}
@@ -127,14 +142,15 @@ const styles = StyleSheet.create({
     top: '5%',
   },
   container: {
+    flex: 1,
+    width: '100%',
     marginTop: 15,
   },
   input: {
     width: '100%',
   },
   scroll: {
-    flexGrow: 0,
-    height: '100%',
+    flex: 1,
   },
 });
 
