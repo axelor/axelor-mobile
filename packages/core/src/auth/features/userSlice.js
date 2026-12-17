@@ -16,7 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import {createAsyncThunk, createSlice} from '@reduxjs/toolkit';
+import {createAsyncThunk, createSlice, current} from '@reduxjs/toolkit';
 import {handlerApiCall} from '../../apiProviders/utils';
 import {getLoggedUser, postUser} from '../api/user-api';
 import {userProvider} from '../../config';
@@ -59,10 +59,13 @@ const userSlice = createSlice({
   initialState,
   reducers: {
     changeDefaultStockLocation: (state, action) => {
-      state.user = {
-        ...state.user,
+      const user = {
+        ...current(state.user),
         workshopStockLocation: action.payload.newStockLocation,
       };
+
+      state.user = user;
+      userProvider.setUser(user);
     },
   },
   extraReducers: builder => {
@@ -77,6 +80,9 @@ const userSlice = createSlice({
        * example offline: keep it instead of reporting a missing user.
        */
       if (action.payload == null && state.user?.id === action.meta.arg) {
+        if (userProvider.getUser() == null) {
+          userProvider.setUser(current(state.user));
+        }
         return;
       }
 
