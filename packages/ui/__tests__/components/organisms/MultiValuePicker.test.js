@@ -76,7 +76,7 @@ describe('MultiValuePicker Component', () => {
       defaultItems: [ITEMS[0]],
     });
 
-    const _badgeElts = getAllByTestId('multiValuePickerBadgeTouchable');
+    const _badgeElts = getAllByTestId('multiValuePickerBadge');
 
     expect(_badgeElts.length).toBe(props.defaultItems.length);
 
@@ -107,7 +107,7 @@ describe('MultiValuePicker Component', () => {
     fireEvent.press(getAllByTestId('selectionItemTouchable').at(2));
     expect(props.onValueChange).toHaveBeenCalledWith([props.listItems[0]]);
 
-    fireEvent.press(getAllByTestId('multiValuePickerBadgeTouchable').at(0));
+    fireEvent.press(getAllByTestId('multiValuePickerRemoveTouchable').at(0));
     expect(props.onValueChange).toHaveBeenCalledWith([]);
   });
 
@@ -118,19 +118,19 @@ describe('MultiValuePicker Component', () => {
   });
 
   it('should render readonly MultiValuePickerButton and SelectionContainer when props is true', () => {
-    const {getAllByTestId, getByTestId, props} = setupMultiValuePicker({
-      defaultItems: [ITEMS[0]],
-      onValueChange: jest.fn(),
-      readonly: true,
-    });
+    const {getAllByTestId, getByTestId, queryAllByTestId, props} =
+      setupMultiValuePicker({
+        defaultItems: [ITEMS[0]],
+        onValueChange: jest.fn(),
+        readonly: true,
+      });
 
     fireEvent.press(getByTestId('multiValuePickerButtonTouchable'));
 
     fireEvent.press(getAllByTestId('selectionItemTouchable').at(2));
     expect(props.onValueChange).not.toHaveBeenCalled();
 
-    fireEvent.press(getAllByTestId('multiValuePickerBadgeTouchable').at(0));
-    expect(props.onValueChange).not.toHaveBeenCalled();
+    expect(queryAllByTestId('multiValuePickerRemoveTouchable')).toHaveLength(0);
   });
 
   it('should apply required styling when props is true', () => {
@@ -164,5 +164,84 @@ describe('MultiValuePicker Component', () => {
     });
 
     expect(getByText(props.title)).toHaveStyle(props.styleTxt);
+  });
+
+  describe('with a server search', () => {
+    const setupSearch = overrideProps =>
+      setupMultiValuePicker({
+        fetchData: jest.fn(),
+        onValueChange: jest.fn(),
+        defaultItems: [ITEMS[0]],
+        isListEnd: true,
+        ...overrideProps,
+      });
+
+    const open = ({getByTestId}) =>
+      fireEvent.press(getByTestId('multiValuePickerButtonTouchable'));
+
+    it('requests the first page only once the list is opened', () => {
+      const view = setupSearch();
+
+      expect(view.props.fetchData).not.toHaveBeenCalled();
+
+      open(view);
+
+      expect(view.props.fetchData).toHaveBeenCalledWith(
+        expect.objectContaining({page: 0}),
+      );
+    });
+
+    it('adds and removes items from the list', () => {
+      const view = setupSearch();
+      open(view);
+
+      fireEvent.press(view.getByText('Item 2'));
+      expect(view.props.onValueChange).toHaveBeenLastCalledWith([
+        ITEMS[0],
+        ITEMS[1],
+      ]);
+
+      fireEvent.press(view.getAllByText('Item 1').at(-1));
+      expect(view.props.onValueChange).toHaveBeenLastCalledWith([]);
+    });
+
+    it('closes the list with the OK button and keeps the selection', () => {
+      const view = setupSearch();
+      open(view);
+
+      fireEvent.press(view.getByText('Item 2'));
+      fireEvent.press(view.getByText('OK'));
+
+      expect(view.queryByTestId('scrollListContainer')).toBeNull();
+      expect(view.props.onValueChange).toHaveBeenCalledTimes(1);
+      expect(view.props.onValueChange).toHaveBeenCalledWith([
+        ITEMS[0],
+        ITEMS[1],
+      ]);
+    });
+
+    it('does not select the only result of a search by itself', () => {
+      const view = setupSearch({listItems: [ITEMS[1]]});
+      open(view);
+
+      expect(view.props.onValueChange).not.toHaveBeenCalled();
+    });
+
+    it('follows defaultItems when they change', () => {
+      const {rerender, getAllByTestId} = setupSearch();
+
+      rerender({defaultItems: [ITEMS[1], ITEMS[2]]});
+
+      const _badgeElts = getAllByTestId('multiValuePickerBadge');
+      expect(_badgeElts).toHaveLength(2);
+      expect(within(_badgeElts.at(0)).getByText('Item 2')).toBeTruthy();
+    });
+
+    it('does not open the list when readonly is true', () => {
+      const view = setupSearch({readonly: true});
+      open(view);
+
+      expect(view.props.fetchData).not.toHaveBeenCalled();
+    });
   });
 });

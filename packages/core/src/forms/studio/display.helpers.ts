@@ -428,6 +428,7 @@ const manageContentOfModel = (
             config.customComponent = CustomTagList;
             config.options = {
               targetModel: item.targetModel,
+              item,
             };
           }
 

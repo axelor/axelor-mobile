@@ -16,13 +16,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import React, {useCallback, useEffect, useState} from 'react';
+import React from 'react';
 import {AutoCompleteSearch} from '@axelor/aos-mobile-ui';
 import {customComponentOptions} from '../../../../forms/types';
-import {
-  fetchModelFields,
-  fetchData,
-} from '../../../../forms/studio/api.helpers';
+import {useRecordSearch} from './useRecordSearch';
 
 interface props extends customComponentOptions {
   item?: any;
@@ -41,56 +38,8 @@ const CustomSearchBarAux = ({
   showTitle = true,
   oneFilter = true,
 }: props) => {
-  const [searchFields, setSearchFields] = useState<string[] | undefined>();
-  const [loading, setLoading] = useState<boolean>(false);
-  const [moreLoading, setMoreLoading] = useState<boolean>(false);
-  const [isListEnd, setIsListEnd] = useState<boolean>(false);
-  const [data, setData] = useState<any[]>([]);
-
-  useEffect(() => {
-    fetchModelFields({modelName: item.targetModel}).then(setSearchFields);
-  }, [item]);
-
-  const searchDataAPI = useCallback(
-    ({page = 0, searchValue}: {page: number; searchValue?: string}) => {
-      if (searchFields == null) return;
-
-      if (page == null || page === 0) {
-        setLoading(true);
-      } else {
-        setMoreLoading(true);
-      }
-
-      fetchData({
-        page,
-        searchValue,
-        modelName: item.targetModel,
-        domain: item.domain,
-        searchFields,
-      })
-        .catch(() => {
-          setLoading(false);
-          setMoreLoading(false);
-        })
-        .then(_data => {
-          setLoading(false);
-          setMoreLoading(false);
-
-          if (page == null || page === 0) {
-            setData(_data);
-            setIsListEnd(false);
-          } else {
-            if (Array.isArray(_data) && _data.length > 0) {
-              setIsListEnd(false);
-              setData(_current => [..._current, ..._data]);
-            } else {
-              setIsListEnd(true);
-            }
-          }
-        });
-    },
-    [item, searchFields],
-  );
+  const {searchFields, data, loading, moreLoading, isListEnd, searchDataAPI} =
+    useRecordSearch(item.targetModel, item.domain);
 
   return (
     <AutoCompleteSearch

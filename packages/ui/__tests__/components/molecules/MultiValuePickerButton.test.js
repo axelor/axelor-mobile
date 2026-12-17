@@ -47,7 +47,7 @@ describe('MultiValuePickerButton Component', () => {
   it('renders each selected item with title and color', () => {
     const {getAllByTestId, props} = setupMultiValuePickerButton();
 
-    const _badgeElts = getAllByTestId('multiValuePickerBadgeTouchable');
+    const _badgeElts = getAllByTestId('multiValuePickerBadge');
 
     expect(_badgeElts).toHaveLength(props.listItem.length);
 
@@ -70,25 +70,32 @@ describe('MultiValuePickerButton Component', () => {
     expect(props.onPress).toHaveBeenCalled();
   });
 
-  it('calls onPressItem when a list item is pressed', () => {
+  it('calls onPressItem when the cross of an item is pressed', () => {
     const {getAllByTestId, props} = setupMultiValuePickerButton({
       onPressItem: jest.fn(),
     });
 
-    fireEvent.press(getAllByTestId('multiValuePickerBadgeTouchable').at(0));
+    fireEvent.press(getAllByTestId('multiValuePickerRemoveTouchable').at(0));
 
     expect(props.onPressItem).toHaveBeenCalledWith(props.listItem[0]);
   });
 
-  it('does not call onPressItem when readonly is true', () => {
-    const {getAllByTestId, props} = setupMultiValuePickerButton({
-      readonly: true,
+  it('opens the list without removing the item when its title is pressed', () => {
+    const {getByText, props} = setupMultiValuePickerButton({
+      onPress: jest.fn(),
       onPressItem: jest.fn(),
     });
 
-    fireEvent.press(getAllByTestId('multiValuePickerBadgeTouchable').at(0));
+    fireEvent.press(getByText(props.listItem[0].title));
 
     expect(props.onPressItem).not.toHaveBeenCalled();
+    expect(props.onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not display the crosses when readonly is true', () => {
+    const {queryAllByTestId} = setupMultiValuePickerButton({readonly: true});
+
+    expect(queryAllByTestId('multiValuePickerRemoveTouchable')).toHaveLength(0);
   });
 
   it('displays placeholder when no items are selected', () => {
@@ -97,7 +104,7 @@ describe('MultiValuePickerButton Component', () => {
       placeholder: 'Select items',
     });
 
-    expect(queryAllByTestId('multiValuePickerBadgeTouchable')).toHaveLength(0);
+    expect(queryAllByTestId('multiValuePickerBadge')).toHaveLength(0);
     expect(getByText(props.placeholder)).toBeTruthy();
     expect(getByText(props.placeholder)).toHaveStyle({
       color: Colors.placeholderTextColor,

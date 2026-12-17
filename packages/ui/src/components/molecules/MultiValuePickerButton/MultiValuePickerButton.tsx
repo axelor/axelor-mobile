@@ -21,6 +21,8 @@ import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import {Color, useThemeColor} from '../../../theme';
 import {Icon, Text} from '../../atoms';
 
+const REMOVE_HIT_SLOP = {top: 8, bottom: 8, left: 4, right: 8};
+
 interface Item {
   color: Color;
   title: string;
@@ -34,6 +36,7 @@ interface MultiValuePickerButtonProps {
   onPressItem?: (item: Item) => void;
   placeholder?: string;
   readonly?: boolean;
+  wrapItems?: boolean;
 }
 
 const MultiValuePickerButton = ({
@@ -43,6 +46,7 @@ const MultiValuePickerButton = ({
   listItem,
   onPressItem,
   readonly = false,
+  wrapItems = false,
 }: MultiValuePickerButtonProps) => {
   const Colors = useThemeColor();
 
@@ -52,32 +56,36 @@ const MultiValuePickerButton = ({
       activeOpacity={0.9}
       style={style}
       testID="multiValuePickerButtonTouchable">
-      <View style={styles.listItemContainer}>
+      <View
+        style={[styles.listItemContainer, wrapItems && styles.wrapContainer]}>
         {listItem?.length > 0
           ? listItem.map((item, index) => {
               const _color = item.color ?? Colors.primaryColor;
 
               return (
-                <TouchableOpacity
-                  onPress={() => onPressItem?.(item)}
-                  disabled={readonly}
+                <View
                   key={index}
                   style={[
                     styles.cardItem,
                     {backgroundColor: _color.background_light},
                   ]}
-                  activeOpacity={0.9}
-                  testID="multiValuePickerBadgeTouchable">
+                  testID="multiValuePickerBadge">
                   <Text
-                    style={styles.text}
+                    style={[styles.text, wrapItems && styles.wrapText]}
                     numberOfLines={1}
                     textColor={_color.foreground}>
                     {item.title}
                   </Text>
                   {!readonly && (
-                    <Icon name="x-lg" color={_color.foreground} size={14} />
+                    <TouchableOpacity
+                      onPress={() => onPressItem?.(item)}
+                      hitSlop={REMOVE_HIT_SLOP}
+                      activeOpacity={0.9}
+                      testID="multiValuePickerRemoveTouchable">
+                      <Icon name="x-lg" color={_color.foreground} size={14} />
+                    </TouchableOpacity>
                   )}
-                </TouchableOpacity>
+                </View>
               );
             })
           : placeholder && (
@@ -111,6 +119,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     overflow: 'hidden',
     width: '90%',
+  },
+  wrapContainer: {
+    flexWrap: 'wrap',
+    rowGap: 5,
+    paddingVertical: 8,
+  },
+  wrapText: {
+    maxWidth: 200,
   },
   cardItem: {
     flexDirection: 'row',
