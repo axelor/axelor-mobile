@@ -1,0 +1,5 @@
+{
+  "title": "Keyboard avoiding scroll view: stop the endless redraw of forms on Android when the keyboard is open",
+  "type": "fix",
+  "packages": ["ui"]
+}

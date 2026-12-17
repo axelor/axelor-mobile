@@ -75,12 +75,17 @@ describe('KeyboardAvoidingScrollView Component', () => {
 
   describe('applies platform-specific props', () => {
     it.each([
-      ['ios', 'padding', DEFAULT_OFFSET.ios],
-      ['android', 'height', DEFAULT_OFFSET.android],
+      ['ios', '18.0', 'padding', DEFAULT_OFFSET.ios],
+      ['android', 34, undefined, DEFAULT_OFFSET.android],
+      ['android', 35, 'padding', DEFAULT_OFFSET.android],
     ])(
-      'on %s sets correct behavior and default offset',
-      (platform, expectedBehavior, expectedOffset) => {
+      'on %s %s sets correct behavior and default offset',
+      (platform, version, expectedBehavior, expectedOffset) => {
         Platform.OS = platform;
+        Object.defineProperty(Platform, 'Version', {
+          get: () => version,
+          configurable: true,
+        });
         const {getByTestId} = setupKeyboardAvoidingScrollView();
         const view = getByTestId('keyboardAvoidingView');
 
