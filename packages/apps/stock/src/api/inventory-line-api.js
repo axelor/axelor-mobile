@@ -97,6 +97,7 @@ export async function createInventoryLine({
   trackingNumberId = null,
   rack = null,
   realQty,
+  description,
 }) {
   return getActionApi().send({
     url: '/ws/aos/inventory-line/',
@@ -109,6 +110,7 @@ export async function createInventoryLine({
       trackingNumberId,
       rack,
       realQty,
+      description,
     },
     description: 'create inventory line',
     matchers: {
@@ -121,6 +123,7 @@ export async function createInventoryLine({
         inventoryId: 'inventory.id',
         rack,
         realQty,
+        description,
       },
     },
   });
