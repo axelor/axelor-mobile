@@ -30,6 +30,7 @@ const KilometricAllowParamSearchBarAux = ({
   style = null,
   title = 'Hr_KilometricAllowParam',
   defaultValue = null,
+  objectState,
   onChange = () => {},
   readonly = false,
   required = false,
@@ -42,9 +43,12 @@ const KilometricAllowParamSearchBarAux = ({
     loadingKilometricAllowParam,
     moreLoadingKilometricAllowParam,
     isListEndKilometricAllowParam,
-    expenseDate,
+    expenseDate: storeExpenseDate,
   } = useSelector(state => state.kilometricAllowParam);
   const {user} = useSelector(state => state.user);
+  // Outside of a form, the date comes from the store (updateExpenseDate)
+  const expenseDate =
+    objectState != null ? objectState.expenseDate : storeExpenseDate;
 
   const searchKilometricAllowParamAPI = useCallback(
     ({page = 0, searchValue}) => {
@@ -130,6 +134,7 @@ const KilometricAllowParamSearchBar = ({
   style = null,
   title = 'Hr_KilometricAllowParam',
   defaultValue = null,
+  objectState = null,
   onChange = () => {},
   readonly = false,
   required = false,
@@ -139,6 +144,7 @@ const KilometricAllowParamSearchBar = ({
       style={style}
       title={title}
       defaultValue={defaultValue}
+      objectState={objectState}
       onChange={onChange}
       readonly={readonly}
       required={required}

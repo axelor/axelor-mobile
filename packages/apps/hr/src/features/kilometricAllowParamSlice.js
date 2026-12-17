@@ -62,6 +62,11 @@ const kilometricAllowParamSlice = createSlice({
   },
 });
 
-export const {updateExpenseDate} = kilometricAllowParamSlice.actions;
+/**
+ * @deprecated KilometricAllowParamSearchBar reads the expense date from `objectState.expenseDate`
+ * and uses this store value only when no `objectState` is passed.
+ */
+export const updateExpenseDate =
+  kilometricAllowParamSlice.actions.updateExpenseDate;
 
 export const kilometricAllowParamReducer = kilometricAllowParamSlice.reducer;

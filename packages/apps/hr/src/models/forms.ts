@@ -41,7 +41,6 @@ import {
   TimerStopwatch,
   ToggleSwitchMode,
 } from '../components';
-import {updateExpenseDate} from '../features/kilometricAllowParamSlice';
 import {updateManufOrder} from '../features/manufOrderSlice';
 import {updateProject} from '../features/projectSlice';
 import {ExpenseLine} from '../types';
@@ -155,9 +154,7 @@ export const hr_formsRegister: FormConfigs = {
         requiredIf: ({objectState}) =>
           objectState.manageMode === ExpenseLine.modes.kilometric,
         dependsOn: {
-          expenseDate: ({newValue, dispatch}) => {
-            dispatch(updateExpenseDate(newValue));
-          },
+          expenseDate: () => undefined,
         },
       },
       kilometricTypeSelect: {
