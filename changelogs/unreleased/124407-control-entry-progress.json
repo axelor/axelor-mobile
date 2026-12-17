@@ -1,0 +1,5 @@
+{
+  "title": "Control entry: update the progress bar of the card and the details after samples are filled",
+  "type": "fix",
+  "packages": ["quality"]
+}
