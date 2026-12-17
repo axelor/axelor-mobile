@@ -30,7 +30,6 @@ import {
   updateExpenseLine,
 } from '../../features/expenseLineSlice';
 import {ExpenseLine as ExpenseLineType} from '../../types';
-import {updateExpenseDate} from '../../features/kilometricAllowParamSlice';
 import {resetDistance} from '../../features/distanceSlice';
 
 const ExpenseLineFormScreen = ({route, navigation}) => {
@@ -193,8 +192,6 @@ const ExpenseLineFormScreen = ({route, navigation}) => {
           hideToggle: true,
         };
       } else if (mode === ExpenseLineType.modes.kilometric) {
-        _dispatch(updateExpenseDate(expenseLine?.expenseDate));
-
         return {
           ...creationDefaultValue,
           ...expenseLine,
@@ -203,10 +200,8 @@ const ExpenseLineFormScreen = ({route, navigation}) => {
           hideToggle: true,
         };
       }
-    } else {
-      _dispatch(updateExpenseDate(_defaultDate));
     }
-  }, [_defaultDate, _dispatch, creationDefaultValue, expenseLine]);
+  }, [creationDefaultValue, expenseLine]);
 
   useEffect(() => {
     headerActionsProvider.registerModel('hr_expenseLine_details', {
