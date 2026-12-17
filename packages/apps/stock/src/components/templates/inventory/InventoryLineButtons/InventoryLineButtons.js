@@ -73,11 +73,13 @@ const InventoryLineButtons = ({
         trackingNumberId: trackingNumber?.id,
         rack: rack == null || rack === '' ? null : rack,
         realQty: realQty,
+        description: description,
       }),
     );
 
     navigateBack();
   }, [
+    description,
     dispatch,
     inventory.id,
     inventory.version,
