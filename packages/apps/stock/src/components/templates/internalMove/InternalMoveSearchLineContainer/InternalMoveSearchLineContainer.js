@@ -40,6 +40,9 @@ const InternalMoveSearchLineContainer = ({}) => {
   const {showLine} = useLineHandler();
 
   const {internalMove} = useSelector(state => state.internalMove);
+  const {internalMoveLineList: storeLineList} = useSelector(
+    state => state.internalMoveLine,
+  );
   const {internalMoveLineList, totalNumberLines} =
     useInternalLinesWithRacks(internalMove);
 
@@ -98,6 +101,7 @@ const InternalMoveSearchLineContainer = ({}) => {
         stockMoveId={internalMove.id}
         stockMoveStatus={internalMove.statusSelect}
         totalLines={totalNumberLines}
+        lines={storeLineList}
         onRefresh={handleRefresh}
         handleShowLine={handleLineSearch}
       />
