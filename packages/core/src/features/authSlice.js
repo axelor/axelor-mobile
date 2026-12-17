@@ -30,6 +30,7 @@ import {checkNullString, testUrl} from '../utils';
 import {modulesProvider} from '../app';
 import {webSocketProvider} from '../websocket';
 import {clearModelMetaCaches} from '../forms/studio/api.helpers';
+import {userProvider} from '../config';
 import {resetConfigs} from './appConfigSlice';
 
 export const login = createAsyncThunk(
@@ -88,6 +89,7 @@ export const logout = createAsyncThunk(
 
     getActionApi()?.reset();
     webSocketProvider.closeWebSocket();
+    userProvider.clear();
     clearModelMetaCaches();
 
     return;
