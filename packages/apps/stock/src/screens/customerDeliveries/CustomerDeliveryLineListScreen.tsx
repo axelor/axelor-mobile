@@ -47,9 +47,12 @@ const CustomerDeliveryLineListScreen = ({route}: any) => {
 
   const {customerDeliveryLineList, totalNumberLines} =
     useCustomerLinesWithRacks(customerDelivery);
-  const {loadingCDLinesList, moreLoading, isListEnd} = useSelector(
-    state => state.customerDeliveryLine,
-  );
+  const {
+    loadingCDLinesList,
+    moreLoading,
+    isListEnd,
+    customerDeliveryLineList: storeLineList,
+  } = useSelector(state => state.customerDeliveryLine);
 
   const [refreshKey, setRefreshKey] = useState<number>(0);
   const [selectedStatus, setSelectedStatus] = useState<any[]>([]);
@@ -132,6 +135,7 @@ const CustomerDeliveryLineListScreen = ({route}: any) => {
               scanKey: massScanKey,
               stockMoveId: customerDelivery.id,
               totalLines: totalNumberLines,
+              lines: storeLineList,
               handleShowLine: handleShowLine,
               onRefresh: () => setRefreshKey(_current => _current + 1),
             }}

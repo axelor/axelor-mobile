@@ -50,9 +50,12 @@ const SupplierArrivalSearchLineContainer = ({}) => {
 
   const {mobileSettings} = useSelector(state => state.appConfig);
   const {supplierArrival} = useSelector(state => state.supplierArrival);
-  const {loadingSALinesList, moreLoading, isListEnd} = useSelector(
-    state => state.supplierArrivalLine,
-  );
+  const {
+    loadingSALinesList,
+    moreLoading,
+    isListEnd,
+    supplierArrivalLineList: storeLineList,
+  } = useSelector(state => state.supplierArrivalLine);
   const {supplierArrivalLineList, totalNumberLines} =
     useSupplierLinesWithRacks(supplierArrival);
 
@@ -130,6 +133,7 @@ const SupplierArrivalSearchLineContainer = ({}) => {
         stockMoveId={supplierArrival.id}
         stockMoveStatus={supplierArrival.statusSelect}
         totalLines={totalNumberLines}
+        lines={storeLineList}
         onRefresh={handleRefresh}
         handleShowLine={handleLineSearch}
       />

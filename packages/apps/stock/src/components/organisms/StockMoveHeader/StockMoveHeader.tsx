@@ -47,6 +47,7 @@ interface StockMoveHeaderProps {
     scanKey: string;
     stockMoveId: number;
     totalLines: number;
+    lines?: unknown[];
     onRefresh?: () => void;
     handleShowLine?: (line: any) => void;
   };

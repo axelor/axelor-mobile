@@ -40,9 +40,12 @@ const SupplierArrivalLineListScreen = ({route}: any) => {
 
   const {supplierArrivalLineList, totalNumberLines} =
     useSupplierLinesWithRacks(supplierArrival);
-  const {loadingSALinesList, moreLoading, isListEnd} = useSelector(
-    state => state.supplierArrivalLine,
-  );
+  const {
+    loadingSALinesList,
+    moreLoading,
+    isListEnd,
+    supplierArrivalLineList: storeLineList,
+  } = useSelector(state => state.supplierArrivalLine);
 
   const [refreshKey, setRefreshKey] = useState<number>(0);
   const [selectedStatus, setSelectedStatus] = useState<any[]>([]);
@@ -124,6 +127,7 @@ const SupplierArrivalLineListScreen = ({route}: any) => {
               scanKey: massScanKey,
               stockMoveId: supplierArrival.id,
               totalLines: totalNumberLines,
+              lines: storeLineList,
               handleShowLine: handleShowLine,
               onRefresh: () => setRefreshKey(_current => _current + 1),
             }}

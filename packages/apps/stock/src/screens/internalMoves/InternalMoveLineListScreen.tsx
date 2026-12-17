@@ -40,9 +40,12 @@ const InternalMoveLineListScreen = ({route}: any) => {
 
   const {internalMoveLineList, totalNumberLines} =
     useInternalLinesWithRacks(internalMove);
-  const {loadingIMLinesList, moreLoading, isListEnd} = useSelector(
-    state => state.internalMoveLine,
-  );
+  const {
+    loadingIMLinesList,
+    moreLoading,
+    isListEnd,
+    internalMoveLineList: storeLineList,
+  } = useSelector(state => state.internalMoveLine);
 
   const [refreshKey, setRefreshKey] = useState<number>(0);
   const [selectedStatus, setSelectedStatus] = useState<any[]>([]);
@@ -122,6 +125,7 @@ const InternalMoveLineListScreen = ({route}: any) => {
               scanKey: massScanKey,
               stockMoveId: internalMove.id,
               totalLines: totalNumberLines,
+              lines: storeLineList,
               handleShowLine: handleShowLine,
               onRefresh: () => setRefreshKey(_current => _current + 1),
             }}

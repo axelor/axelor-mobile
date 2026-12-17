@@ -92,7 +92,9 @@ export async function searchStockMoveLine({
       searchValue,
       checkQtyPackaged,
     ),
-    domain: checkValidated ? 'self.qty <= self.realQty' : undefined,
+    domain: checkValidated
+      ? 'self.qty <= self.realQty AND self.isRealQtyModifiedByUser = true'
+      : undefined,
     fieldKey: 'stock_stockMoveLine',
     sortKey: 'stock_stockMoveLine',
     page,
