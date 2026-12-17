@@ -150,8 +150,16 @@ const CustomFieldForm = ({
   }, [fields, formKey, modelName, panels, readonly]);
 
   const attrsValues = useMemo(
-    () => (object?.id !== modelId ? null : getAttrsValue(object, fieldType)),
-    [modelId, object, fieldType],
+    () =>
+      object?.id !== modelId
+        ? null
+        : getAttrsValue(
+            object,
+            fieldType ?? [
+              ...new Set<string>(_fields?.map(_item => _item.modelField)),
+            ],
+          ),
+    [modelId, object, fieldType, _fields],
   );
 
   const _additionalActions: Action[] = useMemo(
