@@ -1,5 +1,0 @@
-{
-  "title": "Inventory line: save the description typed when a line is created",
-  "type": "fix",
-  "packages": ["stock"]
-}

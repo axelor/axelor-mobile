@@ -3,6 +3,52 @@ title: 9.1.0
 tags: Changelog
 ---
 
+## [9.1.17] (2026-12-18)
+
+### @axelor/aos-mobile-core
+
+#### Fixes
+
+- Custom fields: add and remove values of many-to-many and one-to-many fields
+- Custom fields: show the saved values on the screen opened from the header
+- User: keep the user provider in step with the active user when it is kept or its stock location changes
+- Custom fields: load all the pages of the record lists and the names of more than 10 values
+- Active timer quick action: hide it for users who cannot write timers
+- Custom fields: check required fields on save, support uuid and enum fields and hide fields linked to a Studio model
+
+### @axelor/aos-mobile-ui
+
+#### Fixes
+
+- Keyboard avoiding scroll view: stop the endless redraw of forms on Android when the keyboard is open
+- Custom fields: add and remove values of many-to-many and one-to-many fields
+
+### @axelor/aos-mobile-project
+
+#### Fixes
+
+- Custom fields: check required fields on save, support uuid and enum fields and hide fields linked to a Studio model
+
+### @axelor/aos-mobile-quality
+
+#### Fixes
+
+- Control entry: update the progress bar of the card and the details after samples are filled
+
+### @axelor/aos-mobile-hr
+
+#### Fixes
+
+- Expense line form: stop updating the store while the screen renders
+- Active timer quick action: hide it for users who cannot write timers
+
+### @axelor/aos-mobile-stock
+
+#### Fixes
+
+- Inventory line: save the description typed when a line is created
+- Stock move picking: only count the lines picked by the user in the progress
+
 ## [9.1.16] (2026-12-11)
 
 ### @axelor/aos-mobile-core
@@ -872,6 +918,7 @@ ManufacturingOrderHalfLabelCardList, ManufacturingOrderSaleOrderSetView and Manu
 - Alternatives barcodes: remove double search bars in favor of simpler search param
 - Customer delivery line: improve refresh management on validation
 
+[9.1.17]: https://github.com/axelor/axelor-mobile/compare/9.1.16...9.1.17
 [9.1.16]: https://github.com/axelor/axelor-mobile/compare/9.1.15...9.1.16
 [9.1.15]: https://github.com/axelor/axelor-mobile/compare/9.1.14...9.1.15
 [9.1.14]: https://github.com/axelor/axelor-mobile/compare/9.1.13...9.1.14

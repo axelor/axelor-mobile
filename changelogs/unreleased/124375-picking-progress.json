@@ -1,5 +1,0 @@
-{
-  "title": "Stock move picking: only count the lines picked by the user in the progress",
-  "type": "fix",
-  "packages": ["stock"]
-}
