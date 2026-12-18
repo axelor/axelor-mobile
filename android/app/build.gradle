@@ -82,8 +82,8 @@ android {
         applicationId "com.aosmobile"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 92
-        versionName "9.2.5"
+        versionCode 93
+        versionName "9.2.6"
     }
     signingConfigs {
         debug {
