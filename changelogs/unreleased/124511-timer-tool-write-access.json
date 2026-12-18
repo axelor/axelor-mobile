@@ -1,0 +1,5 @@
+{
+  "title": "Active timer quick action: hide it for users who cannot write timers",
+  "type": "fix",
+  "packages": ["core", "hr"]
+}
