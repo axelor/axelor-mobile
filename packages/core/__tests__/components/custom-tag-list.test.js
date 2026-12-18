@@ -117,11 +117,25 @@ describe('CustomTagList', () => {
         modelName: MODEL,
         criteria: [{fieldName: 'id', operator: 'in', value: [2]}],
         searchFields: ['fullName'],
+        numberElementsByPage: 1,
       });
       expect(getTitles(tree)).toEqual([
         'T0001 - APOLLO',
         'T0002 - MICHEL Loic',
       ]);
+    });
+
+    it('requests all the missing names at once, not only a first page', async () => {
+      const defaultValue = Array.from({length: 12}, (_, idx) => ({
+        id: idx + 1,
+      }));
+
+      await setup({defaultValue});
+
+      expect(fetchData).toHaveBeenCalledTimes(1);
+      expect(fetchData).toHaveBeenCalledWith(
+        expect.objectContaining({numberElementsByPage: 12}),
+      );
     });
 
     it('keeps the value, shown by its id, when its name cannot be loaded', async () => {
@@ -206,6 +220,58 @@ describe('CustomTagList', () => {
       ]);
       expect(getPicker(tree).listItems.map(_i => _i.key)).toEqual([1, 2]);
       expect(getPicker(tree).loadingList).toBe(false);
+    });
+
+    it('loads the next page asked while the first one was loading', async () => {
+      const answers = [];
+      searchData.mockImplementation(
+        () => new Promise(resolve => answers.push(resolve)),
+      );
+      const tree = await setup();
+
+      // The list reports its end once: it does not ask for this page again
+      await search(tree, {page: 0});
+      await search(tree, {page: 1});
+      await act(async () => answers[0]([PARTNERS[0]]));
+
+      expect(searchData.mock.calls.map(([_args]) => _args.page)).toEqual([
+        0, 1,
+      ]);
+
+      await act(async () => answers[1]([PARTNERS[1]]));
+
+      expect(getPicker(tree).listItems.map(_i => _i.key)).toEqual([1, 2]);
+      expect(searchData).toHaveBeenCalledTimes(2);
+    });
+
+    it('does not load the next page of an empty list', async () => {
+      const answers = [];
+      searchData.mockImplementation(
+        () => new Promise(resolve => answers.push(resolve)),
+      );
+      const tree = await setup();
+
+      await search(tree, {page: 0});
+      await search(tree, {page: 1});
+      await act(async () => answers[0]([]));
+
+      expect(searchData).toHaveBeenCalledTimes(1);
+      expect(getPicker(tree).isListEnd).toBe(true);
+    });
+
+    it('forgets the next page when a new search starts', async () => {
+      const answers = [];
+      searchData.mockImplementation(
+        () => new Promise(resolve => answers.push(resolve)),
+      );
+      const tree = await setup();
+
+      await search(tree, {page: 0});
+      await search(tree, {page: 1});
+      await search(tree, {page: 0, searchValue: 'ap'});
+      await act(async () => answers.forEach(_answer => _answer([PARTNERS[0]])));
+
+      expect(searchData).toHaveBeenCalledTimes(2);
     });
 
     it('requests the first page again once it was received', async () => {
@@ -344,6 +410,19 @@ describe('CustomTagList', () => {
           isListEnd: false,
           isLoading: false,
         });
+      });
+
+      it('lets the list ask for more while the refresh after a failure loads', async () => {
+        const tree = await setup();
+
+        searchData.mockRejectedValueOnce(new Error('network'));
+        await search(tree, {page: 0});
+
+        searchData.mockImplementationOnce(() => new Promise(() => {}));
+        await search(tree, {page: 0});
+
+        // The list asks for the next page only when it is not ended
+        expect(getPicker(tree).isListEnd).toBe(false);
       });
     });
 
