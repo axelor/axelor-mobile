@@ -63,6 +63,8 @@ const CustomFieldPopup = ({
               key: 'validateChanges',
               type: 'update',
               useDefaultAction: true,
+              needValidation: true,
+              needRequiredFields: true,
               readonlyAfterAction: true,
               postActions: () => {
                 onSave();

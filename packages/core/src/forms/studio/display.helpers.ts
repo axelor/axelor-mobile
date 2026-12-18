@@ -154,6 +154,8 @@ export const mapFormToStudioFields = (
 
 const mapStudioTypeToInputType = (type: string): InputType => {
   switch (type) {
+    case 'enum':
+      return 'string';
     case 'integer':
     case 'decimal':
       return 'number';
@@ -269,6 +271,13 @@ const hasPanelTitle = (widgetAttrs: any): boolean => {
   );
 };
 
+/*
+ * The app has no picker for the records of a Studio model, so these fields
+ * are left out of the form, and their saved values are kept as they are.
+ */
+const isRelationToStudioModel = (item: any): boolean =>
+  typeof item?.type === 'string' && item.type.startsWith('json-');
+
 const manageContentOfModel = (
   metaJsonFields: any[],
   modelField: string,
@@ -284,6 +293,7 @@ const manageContentOfModel = (
   metaJsonFields
     .filter(_item => _item.modelField === modelField)
     .sort((a, b) => a.sequence - b.sequence)
+    .filter(item => !isRelationToStudioModel(item))
     .forEach(item => {
       const widgetAttrs = getWidgetAttrs(item);
       const order = orderOffset + (item.sequence ?? 0);
@@ -413,7 +423,11 @@ const manageContentOfModel = (
             config.options = {multiline: true, adjustHeightWithLines: true};
           }
 
-          if (item.isSelectionField || !checkNullString(item.selection)) {
+          if (
+            item.isSelectionField ||
+            !checkNullString(item.selection) ||
+            item.type === 'enum'
+          ) {
             config.widget = 'custom';
             config.customComponent = CustomPicker;
             config.options = {

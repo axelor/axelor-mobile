@@ -85,6 +85,7 @@ export const core_modelAPI: ObjectFields = {
     title: schemaContructor.string(),
     type: schemaContructor.string(),
     sequence: schemaContructor.number(),
+    model: schemaContructor.string(),
     modelField: schemaContructor.string(),
     uniqueModel: schemaContructor.string(),
     help: schemaContructor.string(),

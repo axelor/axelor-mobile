@@ -16,9 +16,35 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import {Schema, array, boolean, number, object, setLocale, string} from 'yup';
+import {
+  Schema,
+  array,
+  boolean,
+  mixed,
+  number,
+  object,
+  setLocale,
+  string,
+} from 'yup';
 import {getFields} from './display.helpers';
 import {DisplayField, Form} from './types';
+
+const isPanelHidden = (
+  config: Form,
+  panelKey: string,
+  states: {objectState: any; storeState: any},
+  checkedPanels: string[] = [],
+): boolean => {
+  const panel = config.panels?.[panelKey];
+
+  if (panel == null || checkedPanels.includes(panelKey)) return false;
+
+  return (
+    panel.hideIf?.(states) === true ||
+    (panel.parent != null &&
+      isPanelHidden(config, panel.parent, states, [...checkedPanels, panelKey]))
+  );
+};
 
 export const updateRequiredFieldsOfConfig = (
   config: Form,
@@ -36,12 +62,21 @@ export const updateRequiredFieldsOfConfig = (
       /* A hidden field cannot be filled, so it never blocks the actions. */
       required:
         _item.hideIf?.({objectState, storeState}) !== true &&
+        !isPanelHidden(config, _item.parentPanel, {objectState, storeState}) &&
         (_item.required || _item.requiredIf?.({objectState, storeState})),
     };
   });
 
   return {...config, fields: result};
 };
+
+const UUID_FORMAT =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const isEmptyValue = (value: any): boolean =>
+  value == null ||
+  (typeof value === 'string' && value.trim() === '') ||
+  (Array.isArray(value) && value.length === 0);
 
 export const isObjectMissingRequiredField = (
   content: any,
@@ -56,7 +91,9 @@ export const isObjectMissingRequiredField = (
     .filter(_item => _item.required === true)
     .map(_item => _item.key);
 
-  return requiredFieldNames.some(_fieldName => content?.[_fieldName] == null);
+  return requiredFieldNames.some(_fieldName =>
+    isEmptyValue(content?.[_fieldName]),
+  );
 };
 
 export const mapErrorWithTranslationKey = () => {
@@ -170,7 +207,18 @@ const getFieldSchema = (field: DisplayField): Schema => {
     case 'date':
     case 'datetime':
     case 'time':
+    case 'uuid':
       schema = string();
+
+      // Spaces only pass the required check of yup
+      if (field.required) {
+        schema = schema.test(
+          'notBlank',
+          'Base_FormValidation_Required',
+          (value: string) =>
+            value == null || value === '' || value.trim() !== '',
+        );
+      }
       break;
     case 'number':
       schema = number();
@@ -180,6 +228,16 @@ const getFieldSchema = (field: DisplayField): Schema => {
       break;
     case 'array':
       schema = array().of(object());
+
+      // An empty list passes the required check of yup. A test, unlike min,
+      // is not replaced by the validation options of the field
+      if (field.required) {
+        schema = schema.test(
+          'notEmpty',
+          'Base_FormValidation_Required',
+          (value: any[]) => value == null || value.length > 0,
+        );
+      }
       break;
     case 'object':
       /*
@@ -195,7 +253,17 @@ const getFieldSchema = (field: DisplayField): Schema => {
       });
       break;
     default:
-      throw new Error(`Type ${field.type} is not managed for schema creation`);
+      // A type without its own rules is only checked for a value
+      schema = mixed();
+
+      if (field.required) {
+        schema = schema.test(
+          'notEmpty',
+          'Base_FormValidation_Required',
+          (value: unknown) => !isEmptyValue(value),
+        );
+      }
+      break;
   }
 
   if (field.validationOptions == null) {
@@ -223,6 +291,13 @@ const getFieldSchema = (field: DisplayField): Schema => {
           /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{3})?)?Z$/g,
           'Base_FormValidation_DateTime',
         );
+        break;
+      case 'uuid':
+        // The uuid rule of yup also refuses an empty text
+        schema = schema.matches(UUID_FORMAT, {
+          message: 'Base_FormValidation_String_UUID',
+          excludeEmptyString: true,
+        });
         break;
       default:
         break;
