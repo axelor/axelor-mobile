@@ -1,0 +1,5 @@
+{
+  "title": "Custom fields: check required fields on save, support uuid and enum fields and hide fields linked to a Studio model",
+  "type": "fix",
+  "packages": ["core", "project"]
+}

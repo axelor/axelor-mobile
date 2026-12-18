@@ -93,6 +93,7 @@ export type InputType =
   | 'date'
   | 'datetime'
   | 'time'
+  | 'uuid'
   | 'number'
   | 'boolean'
   | 'array'

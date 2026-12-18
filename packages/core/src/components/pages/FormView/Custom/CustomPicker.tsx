@@ -65,7 +65,7 @@ const CustomPickerAux = ({
       setSelection(item.selectionList);
     } else {
       fetchSelectionOptions({
-        modelName: item.uniqueModel,
+        modelName: item.uniqueModel ?? item.model,
         attrsPanelName: item.modelField,
         fieldName: item.name,
       }).then(setSelection);

@@ -44,6 +44,7 @@ import {
   isField,
   mapErrorWithTranslationKey,
   sortContent,
+  updateRequiredFieldsOfConfig,
   useFormConfig,
   validateSchema,
 } from '../../../forms';
@@ -232,7 +233,14 @@ const FormView = ({
   const handleValidate = useCallback(
     (_action: (_v: any) => void, needValidation: boolean = false) => {
       if (needValidation) {
-        return validateSchema(config, object)
+        // Same required fields as the actions: hidden ones are not required
+        return validateSchema(
+          updateRequiredFieldsOfConfig(config, {
+            objectState: object,
+            storeState,
+          }),
+          object,
+        )
           .then(() => _action(object))
           .catch(_error => {
             setErrors(getValidationErrors(_error));
@@ -244,7 +252,7 @@ const FormView = ({
         resolve();
       });
     },
-    [config, object],
+    [config, object, storeState],
   );
 
   const actions: FormatedAction[] = useMemo(() => {
