@@ -58,6 +58,8 @@ const JsonFieldScreen = ({route}: any) => {
         {
           key: 'validateChanges',
           type: 'update',
+          needValidation: true,
+          needRequiredFields: true,
           useDefaultAction: true,
           readonlyAfterAction: true,
         },
