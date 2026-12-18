@@ -217,6 +217,7 @@ export async function fetchData({
   page = 0,
   criteria = [],
   searchFields,
+  numberElementsByPage = 10,
 }: {
   modelName: string;
   domain?: string;
@@ -224,6 +225,7 @@ export async function fetchData({
   page?: number;
   criteria?: any[];
   searchFields?: string[];
+  numberElementsByPage?: number;
 }) {
   if (modelName == null) return null;
 
@@ -249,8 +251,8 @@ export async function fetchData({
           criteria: combinedCriteria,
         },
         fields: searchFields,
-        limit: 10,
-        offset: 10 * page,
+        limit: numberElementsByPage,
+        offset: numberElementsByPage * page,
         translate: true,
       },
     })

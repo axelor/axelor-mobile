@@ -1,0 +1,5 @@
+{
+  "title": "Custom fields: load all the pages of the record lists and the names of more than 10 values",
+  "type": "fix",
+  "packages": ["core"]
+}
