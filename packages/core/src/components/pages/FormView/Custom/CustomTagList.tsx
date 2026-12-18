@@ -74,6 +74,7 @@ const CustomTagListAux = ({
       modelName: targetModel,
       criteria: [{fieldName: 'id', operator: 'in', value: unnamedIds}],
       searchFields: [nameField],
+      numberElementsByPage: unnamedIds.length,
     })
       .then((res: any[]) => {
         if (isCancelled) return;

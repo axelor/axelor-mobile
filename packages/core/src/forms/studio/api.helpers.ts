@@ -218,6 +218,7 @@ export async function fetchData({
   page = 0,
   criteria = [],
   searchFields,
+  numberElementsByPage,
 }: {
   modelName: string;
   domain?: string;
@@ -225,6 +226,7 @@ export async function fetchData({
   page?: number;
   criteria?: any[];
   searchFields?: string[];
+  numberElementsByPage?: number;
 }) {
   if (modelName == null) return null;
 
@@ -246,6 +248,7 @@ export async function fetchData({
     criteria: combinedCriteria,
     domain,
     page,
+    numberElementsByPage,
     fieldKey: searchFields ?? '',
     provider: 'model',
   }).then(res => res?.data?.data);

@@ -36,6 +36,7 @@ export const useRecordSearch = (targetModel: string, domain?: string) => {
 
   const pendingRequest = useRef<{key: string} | null>(null);
   const nextPage = useRef(0);
+  const isNextPageAsked = useRef(false);
   const lastFailure = useRef(0);
 
   useEffect(() => {
@@ -56,12 +57,17 @@ export const useRecordSearch = (targetModel: string, domain?: string) => {
         if (pendingRequest.current?.key === key) return;
 
         nextPage.current = 0;
+        isNextPageAsked.current = false;
         lastFailure.current = 0;
-      } else if (
-        pendingRequest.current != null ||
+        // An ended list does not ask for its next page
+        setIsListEnd(false);
+      } else if (pendingRequest.current != null) {
+        // The list reports its end only once for the same content: this page is
+        // requested when the first one is received
+        isNextPageAsked.current = true;
+        return;
+      } else if (Date.now() - lastFailure.current < RETRY_DELAY) {
         // The end of the list is reached again as soon as a page fails
-        Date.now() - lastFailure.current < RETRY_DELAY
-      ) {
         return;
       }
 
@@ -98,6 +104,14 @@ export const useRecordSearch = (targetModel: string, domain?: string) => {
           handleAnswer(() => {
             nextPage.current = requestedPage + 1;
             addRecords(_data ?? []);
+
+            if (
+              requestedPage === 0 &&
+              isNextPageAsked.current &&
+              _data?.length > 0
+            ) {
+              searchDataAPI({page: 1, searchValue});
+            }
           }),
         () =>
           handleAnswer(() => {
