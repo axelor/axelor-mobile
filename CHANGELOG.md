@@ -3,6 +3,55 @@ title: 9.0.0
 tags: Changelog
 ---
 
+## [9.0.31] (2026-12-18)
+
+### @axelor/aos-mobile-core
+
+#### Features
+
+- User: expose the active user and active company through a user provider readable outside React components
+
+#### Fixes
+
+- Custom fields: add and remove values of many-to-many and one-to-many fields
+- Custom fields: show the saved values on the screen opened from the header
+- Custom fields: load all the pages of the record lists and the names of more than 10 values
+- Active timer quick action: hide it for users who cannot write timers
+- Custom fields: check required fields on save, support uuid and enum fields and hide fields linked to a Studio model
+
+### @axelor/aos-mobile-ui
+
+#### Fixes
+
+- Keyboard avoiding scroll view: stop the endless redraw of forms on Android when the keyboard is open
+- Custom fields: add and remove values of many-to-many and one-to-many fields
+
+### @axelor/aos-mobile-project
+
+#### Fixes
+
+- Custom fields: check required fields on save, support uuid and enum fields and hide fields linked to a Studio model
+
+### @axelor/aos-mobile-quality
+
+#### Fixes
+
+- Control entry: update the progress bar of the card and the details after samples are filled
+
+### @axelor/aos-mobile-hr
+
+#### Fixes
+
+- Expense line form: stop updating the store while the screen renders
+- Active timer quick action: hide it for users who cannot write timers
+
+### @axelor/aos-mobile-stock
+
+#### Fixes
+
+- Inventory line: save the description typed when a line is created
+- Stock move picking: only count the lines picked by the user in the progress
+
 ## [9.0.30] (2026-12-11)
 
 ### @axelor/aos-mobile-core
@@ -1000,6 +1049,7 @@ This release brings a major update to the project’s dependencies, including Re
 
 - Login: allow session cookie with - character to match AOP changes
 
+[9.0.31]: https://github.com/axelor/axelor-mobile/compare/9.0.30...9.0.31
 [9.0.30]: https://github.com/axelor/axelor-mobile/compare/9.0.29...9.0.30
 [9.0.29]: https://github.com/axelor/axelor-mobile/compare/9.0.28...9.0.29
 [9.0.28]: https://github.com/axelor/axelor-mobile/compare/9.0.27...9.0.28

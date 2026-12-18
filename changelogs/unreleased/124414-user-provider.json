@@ -1,5 +1,0 @@
-{
-  "title": "User: expose the active user and active company through a user provider readable outside React components",
-  "type": "feat",
-  "packages": ["core"]
-}

@@ -1,5 +1,0 @@
-{
-  "title": "Custom fields: show the saved values on the screen opened from the header",
-  "type": "fix",
-  "packages": ["core"]
-}

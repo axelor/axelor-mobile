@@ -1,5 +1,0 @@
-{
-  "title": "Expense line form: stop updating the store while the screen renders",
-  "type": "fix",
-  "packages": ["hr"]
-}
