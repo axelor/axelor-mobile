@@ -16,7 +16,12 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import {Module, getTypes, showToastMessage} from '@axelor/aos-mobile-core';
+import {
+  Module,
+  getPermitted,
+  getTypes,
+  showToastMessage,
+} from '@axelor/aos-mobile-core';
 import enTranslations from './i18n/en.json';
 import frTranslations from './i18n/fr.json';
 import ExpenseScreens from './screens/expense';
@@ -169,7 +174,10 @@ export const HrModule: Module = {
           });
         }
       },
-      hideIf: ({storeState}) => !storeState?.appConfig?.timesheet?.enableTimer,
+      hideIf: ({storeState}) =>
+        !storeState?.appConfig?.timesheet?.enableTimer ||
+        getPermitted({storeState, modelName: 'com.axelor.apps.hr.db.TSTimer'})
+          .readonly,
     },
   ],
 };

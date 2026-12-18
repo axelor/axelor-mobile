@@ -34,19 +34,56 @@ import {
   fetchAllPermissions,
 } from '../features/permissionSlice';
 
+const isAdminUser = (user: any): boolean => {
+  if (user == null) {
+    return false;
+  }
+
+  return (
+    user[ADMIN_CHECK_FIELD] === ADMIN_USER ||
+    user.group?.[ADMIN_CHECK_FIELD] === ADMIN_GROUP
+  );
+};
+
+const getModelPermitted = (
+  isAdmin: boolean,
+  permissions: ModelsPermission,
+  modelName: string,
+): ComponentPermission => {
+  const modelPerms = isAdmin
+    ? DEFAULT_APPROVED_PERMISSION
+    : hasPermission(permissions, modelName);
+
+  return {
+    key: modelName,
+    hidden: !modelPerms.canRead,
+    readonly: !modelPerms.canWrite,
+    canCreate: modelPerms.canCreate ?? false,
+    canDelete: modelPerms.canRemove ?? false,
+  };
+};
+
+/**
+ * Same as usePermitted, for code that runs outside of a component, such as
+ * the hideIf of a tool.
+ */
+export const getPermitted = ({
+  storeState,
+  modelName,
+}: {
+  storeState: any;
+  modelName: string;
+}): ComponentPermission =>
+  getModelPermitted(
+    isAdminUser(storeState?.user?.user),
+    storeState?.permission?.modelsPermissions,
+    modelName,
+  );
+
 export const useIsAdmin = (): boolean => {
   const {user} = useSelector((state: any) => state.user);
 
-  return useMemo(() => {
-    if (user == null) {
-      return false;
-    }
-
-    return (
-      user[ADMIN_CHECK_FIELD] === ADMIN_USER ||
-      user.group?.[ADMIN_CHECK_FIELD] === ADMIN_GROUP
-    );
-  }, [user]);
+  return useMemo(() => isAdminUser(user), [user]);
 };
 
 export const usePermissionsFetcher = (): (() => void) => {
@@ -82,19 +119,10 @@ export const usePermitted = ({
   const {permissions} = usePerms();
   const _isAdmin = useIsAdmin();
 
-  return useMemo(() => {
-    const modelPerms = _isAdmin
-      ? DEFAULT_APPROVED_PERMISSION
-      : hasPermission(permissions, modelName);
-
-    return {
-      key: modelName,
-      hidden: !modelPerms.canRead,
-      readonly: !modelPerms.canWrite,
-      canCreate: modelPerms.canCreate ?? false,
-      canDelete: modelPerms.canRemove ?? false,
-    };
-  }, [_isAdmin, modelName, permissions]);
+  return useMemo(
+    () => getModelPermitted(_isAdmin, permissions, modelName),
+    [_isAdmin, modelName, permissions],
+  );
 };
 
 export const useFieldPermitted = ({
